@@ -219,6 +219,11 @@
       <p class="max-w-xl text-xs sm:text-sm md:text-base text-[#EDE0D1]/90 font-light leading-relaxed tracking-wider mb-8 sm:mb-10 px-2 text-balance">
         Discover graceful feminine silhouettes crafted from pure raw flax linen, breathable silks, and relaxed tailoring designed for mindful modern women.
       </p>
+      <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto px-4 sm:px-0">
+        <a class="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 bg-[#EDE0D1] text-[#45372D] text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-medium hover:bg-[#FAF7F2] transition-all duration-300 shadow-2xl" href="#catalog">
+          Explore Collection
+        </a>
+      </div>
     </div>
     <!-- Subtle Scroll Down Indicator -->
     <div class="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center text-[#EDE0D1]/70 hover:text-[#EDE0D1] transition-colors cursor-pointer" onclick="document.getElementById('categories').scrollIntoView({behavior: 'smooth'})">
@@ -894,7 +899,7 @@
       message += 'ORDER DETAILS:\n\n';
 
       cart.forEach((item) => {
-        message += `Product: ${item.name}\nColor: ${item.color}\nQuantity: ${item.qty}\nPrice: ${formatIDR(item.price)}\nSubtotal: ${formatIDR(item.price * item.qty)}\n\n`;
+        message += `Produk: ${item.name}\nWarna: ${item.color}\nJumlah: ${item.qty}\nHarga: ${formatIDR(item.price)}\nSubtotal: ${formatIDR(item.price * item.qty)}\n\n`;
       });
 
       message += `TOTAL: ${formatIDR(grandTotal)}\n\n`;
