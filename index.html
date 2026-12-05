@@ -180,11 +180,11 @@
         </div>
         <div>
           <p class="text-[9px] tracking-ultra text-[#CBBBA8] uppercase mb-1 font-mono">MAISÉ Studio</p>
-          <p class="text-xs text-[#EDE0D1]/80 leading-relaxed font-light">Jl. Senopati No. 45, Kebayoran Baru, Jakarta Selatan</p>
+          <p class="text-xs text-[#EDE0D1]/80 leading-relaxed font-light">Mataram, Lombok, NTB, Indonesia</p>
         </div>
         <div class="flex space-x-5 text-[10px] uppercase tracking-widest text-[#CBBBA8]">
-          <a class="hover:text-white" href="#">Instagram</a>
-          <a class="hover:text-white" href="#">TikTok</a>
+          <a class="hover:text-white" href="https://www.instagram.com/maise.label?gwpx=OWNwM2lnaTFydHRm">Instagram</a>
+          <a class="hover:text-white" href="https://www.tiktok.com/@maise.label?_r=1&_t=ZS-9BwirrkEZcs">TikTok</a>
         </div>
       </div>
     </div>
@@ -370,8 +370,8 @@
         <div class="col-span-2 sm:col-span-1 space-y-3">
           <p class="text-[10px] tracking-ultra text-[#CBBBA8] uppercase font-mono">Social &amp; Press</p>
           <ul class="text-xs space-y-2.5 text-[#EDE0D1]/80 font-light">
-            <li><a class="hover:text-white transition-colors" href="#">Instagram @maise.official</a></li>
-            <li><a class="hover:text-white transition-colors" href="#">TikTok @maiseatelier</a></li>
+            <li><a class="hover:text-white transition-colors" href="https://www.instagram.com/maise.label?gwpx=OWNwM2lnaTFydHRm">Instagram @maise.label</a></li>
+            <li><a class="hover:text-white transition-colors" href="https://www.tiktok.com/@maise.label?_r=1&_t=ZS-9BwirrkEZcs">TikTok @maise.label</a></li>
             <li><a class="hover:text-white transition-colors" href="#">Pinterest Board</a></li>
             <li><a class="hover:text-white transition-colors" href="#">Press &amp; Media Inquiries</a></li>
           </ul>
@@ -384,8 +384,8 @@
     </div>
   </footer>
 
-  <!-- ========================================================
-       6. PRODUCT DETAIL MODAL / DRAWER (ONE SIZE - TANPA PILIHAN SIZE)
+<!-- ========================================================
+6. PRODUCT DETAIL MODAL / DRAWER (ONE SIZE - TANPA PILIHAN SIZE)
        ======================================================== -->
   <div class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-3 sm:p-6 lg:p-10" id="product-modal">
     <!-- Backdrop -->
@@ -421,9 +421,7 @@
             <h3 class="font-serif text-2xl sm:text-3xl md:text-4xl uppercase font-normal text-[#5C4B3E]" id="modal-title">Minimalist Summer Dress</h3>
             <p class="text-base sm:text-lg font-serif italic text-[#45372D] mt-1" id="modal-price">Rp 380.000</p>
           </div>
-          <p class="text-xs text-[#857568] leading-relaxed font-light" id="modal-desc">
-            Tailored from 100% Normandy raw flax linen with deep pleats and graceful movement. Designed for effortless warmth and coastal living.
-          </p>
+
           <!-- Color Selector -->
           <div class="space-y-2">
             <div class="flex justify-between text-[11px] uppercase tracking-widest">
@@ -432,6 +430,20 @@
             </div>
             <div class="flex flex-wrap items-center gap-2" id="modal-color-container"></div>
           </div>
+
+          <!-- Size Selector (All Size) -->
+          <div class="space-y-2">
+            <div class="flex justify-between text-[11px] uppercase tracking-widest">
+              <span>Size</span>
+              <span class="font-medium text-[#5C4B3E]" id="selected-size-label">All Size</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="px-3 py-1.5 border border-[#5C4B3E] bg-[#5C4B3E] text-[#EDE0D1] text-xs font-mono uppercase transition-colors">
+                All Size
+              </button>
+            </div>
+          </div>
+
           <!-- Quantity Selector -->
           <div class="space-y-2">
             <span class="text-[11px] uppercase tracking-widest block">Quantity</span>
@@ -441,6 +453,7 @@
               <button class="w-10 h-10 flex items-center justify-center text-sm hover:bg-[#EFE8DF] transition-colors" onclick="updateModalQty(1)">+</button>
             </div>
           </div>
+
           <!-- Add to Bag Action Button -->
           <div class="space-y-2 pt-2">
             <button class="w-full bg-[#5C4B3E] text-[#EDE0D1] py-4 text-xs uppercase tracking-[0.25em] font-medium hover:bg-[#45372D] transition-all" id="modal-add-to-bag-btn" onclick="executeAddToBagFromModal()">
@@ -450,10 +463,51 @@
               Please choose your preferred Color before adding to bag.
             </div>
           </div>
-          <div class="border-t border-[#5C4B3E]/15 pt-4 text-[10px] text-[#857568] space-y-1">
-            <p>• Free insured delivery across Indonesia</p>
-            <p>• 14-day complimentary exchange policy</p>
-            <p>• Fast Direct WhatsApp Checkout enabled</p>
+
+          <!-- ========================================================
+               ACCORDION SECTION: DESCRIPTION, DETAILS, SHIPPING/RETURNS
+               ======================================================== -->
+          <div class="border-t border-[#5C4B3E]/20 pt-2 divide-y divide-[#5C4B3E]/20">
+            <!-- Accordion Item 1: DESCRIPTION -->
+            <div>
+              <button type="button" class="w-full py-4 flex items-center justify-between text-left text-[11px] uppercase tracking-[0.22em] font-medium text-[#5C4B3E] hover:opacity-75 transition-opacity focus:outline-none" onclick="toggleAccordion('acc-desc', 'icon-desc')">
+                <span>Description</span>
+                <span id="icon-desc" class="text-base font-light leading-none">+</span>
+              </button>
+              <div id="acc-desc" class="hidden pb-4 text-xs text-[#857568] leading-relaxed font-light">
+                <p id="modal-desc">
+                  Tailored from 100% Normandy raw flax linen with deep pleats and graceful movement. Designed for effortless warmth and coastal living.
+                </p>
+              </div>
+            </div>
+
+            <!-- Accordion Item 2: DETAILS -->
+            <div>
+              <button type="button" class="w-full py-4 flex items-center justify-between text-left text-[11px] uppercase tracking-[0.22em] font-medium text-[#5C4B3E] hover:opacity-75 transition-opacity focus:outline-none" onclick="toggleAccordion('acc-details', 'icon-details')">
+                <span>Details</span>
+                <span id="icon-details" class="text-base font-light leading-none">+</span>
+              </button>
+              <div id="acc-details" class="hidden pb-4 text-xs text-[#857568] leading-relaxed font-light space-y-1.5">
+                <ul class="list-disc pl-4 space-y-1" id="modal-details-list">
+                  <li>100% Premium Breathable Flax Linen</li>
+                  <li>One Size (Relaxed Fit — Bust up to 110 cm)</li>
+                  <li>Gentle cold hand wash or dry clean recommended</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Accordion Item 3: SHIPPING/RETURNS -->
+            <div>
+              <button type="button" class="w-full py-4 flex items-center justify-between text-left text-[11px] uppercase tracking-[0.22em] font-medium text-[#5C4B3E] hover:opacity-75 transition-opacity focus:outline-none" onclick="toggleAccordion('acc-shipping', 'icon-shipping')">
+                <span>Shipping/Returns</span>
+                <span id="icon-shipping" class="text-base font-light leading-none">+</span>
+              </button>
+              <div id="acc-shipping" class="hidden pb-4 text-xs text-[#857568] leading-relaxed font-light space-y-1.5">
+                <p>• Complimentary insured shipping across Indonesia for all orders.</p>
+                <p>• Orders are dispatched within 1–2 business days from Mataram, Lombok.</p>
+                <p>• 14-day complimentary exchange policy for unworn items with original tags attached.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -522,7 +576,7 @@
        JAVASCRIPT: PRODUCT DATA, CATALOG, DETAIL MODAL, CART & WA LOGIC
        ======================================================== -->
   <script>
-    const PRODUCTS = [
+const PRODUCTS = [
       {
         id: 'mse-01',
         name: 'Minimalist Summer Dress',
@@ -532,6 +586,12 @@
         image1: 'foto1.jpeg',
         image2: 'foto2.jpeg',
         description: 'Sun-drenched architectural trapeze silhouette in pure lightweight Normandy flax linen. Fluid, elegant, and versatile for warm coastal escapes.',
+        details: [
+          'Material: 100% Normandy Raw Flax Linen',
+          'Fit: One Size (Bust up to 112 cm, Length 132 cm)',
+          'Features: Hidden side pockets & breathable lining',
+          'Care: Hand wash cold, line dry in shade'
+        ],
         colors: ['Sand Beige', 'Natural Cream', 'Warm Umber']
       },
       {
@@ -543,6 +603,12 @@
         image1: 'foto2.jpeg',
         image2: 'foto3.jpeg',
         description: 'Refined dropped-shoulder blouse crafted from 100% Normandy raw flax linen with natural mother-of-pearl buttons. Breathable, effortless, and timeless.',
+        details: [
+          'Material: 100% Pure Washed Flax Linen',
+          'Fit: One Size Relaxed (Bust up to 118 cm, Length 72 cm)',
+          'Features: Genuine mother-of-pearl front buttons',
+          'Care: Gentle machine wash cold or hand wash'
+        ],
         colors: ['Oat Beige', 'Pure White', 'Warm Sand']
       },
       {
@@ -554,6 +620,12 @@
         image1: 'foto3.jpeg',
         image2: 'foto4.jpeg',
         description: 'High-waisted fluid trousers cut from structured linen twill with subtle deep pleats and gentle drapery for day-to-evening sophistication.',
+        details: [
+          'Material: Structured Linen-Cotton Twill Blend',
+          'Fit: One Size (Elastic back waist 68–96 cm, Length 102 cm)',
+          'Features: Deep front pleats & side-seam pockets',
+          'Care: Cold hand wash, warm iron on reverse'
+        ],
         colors: ['Oatmeal', 'Sand', 'Umber Brown']
       },
       {
@@ -565,6 +637,12 @@
         image1: 'foto4.jpeg',
         image2: 'foto5.jpeg',
         description: 'Deconstructed tailored blouse featuring an unlined interior, horn buttons, and sculpted feminine lapels. Perfect over resort dresses or matching trousers.',
+        details: [
+          'Material: Heavyweight Artisan Woven Linen',
+          'Fit: One Size Tailored (Bust up to 108 cm, Length 68 cm)',
+          'Features: Sculpted collar & natural horn buttons',
+          'Care: Dry clean or delicate hand wash'
+        ],
         colors: ['Travertine Cream', 'Warm Sand', 'Espresso']
       },
       {
@@ -576,6 +654,12 @@
         image1: 'foto5.jpeg',
         image2: 'foto6.jpeg',
         description: 'Airy rib-knit vest spun from mulberry silk and organic combed cotton. An understated layering essential for sunlit days.',
+        details: [
+          'Material: 30% Mulberry Silk, 70% Organic Combed Cotton',
+          'Fit: One Size (Bust 92–106 cm, Length 58 cm)',
+          'Features: Fine-gauge ribbed hem and neckline',
+          'Care: Hand wash cold, lay flat to dry'
+        ],
         colors: ['Sand Beige', 'Ivory', 'Soft Clay']
       },
       {
@@ -587,6 +671,12 @@
         image1: 'foto6.jpeg',
         image2: 'foto1.jpeg',
         description: 'Voluminous tiered maxi skirt crafted from unbleached organic linen with an elasticated waistband and hidden in-seam pockets.',
+        details: [
+          'Material: 100% Unbleached Organic Linen',
+          'Fit: One Size (Waist 66–98 cm, Length 95 cm)',
+          'Features: Three-tier fluid drape & cotton voile lining',
+          'Care: Cold hand wash, line dry'
+        ],
         colors: ['Sand Beige', 'Warm Cream']
       }
     ];
@@ -689,6 +779,29 @@
       }
     }
 
+    function toggleAccordion(contentId, iconId) {
+      const content = document.getElementById(contentId);
+      const icon = document.getElementById(iconId);
+      const isHidden = content.classList.contains('hidden');
+
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.innerText = '−';
+      } else {
+        content.classList.add('hidden');
+        icon.innerText = '+';
+      }
+    }
+
+    function resetAccordions() {
+      ['acc-desc', 'acc-details', 'acc-shipping'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      ['icon-desc', 'icon-details', 'icon-shipping'].forEach(id => {
+        document.getElementById(id).innerText = '+';
+      });
+    }
+
     function openProductDetail(productId) {
       const product = PRODUCTS.find(p => p.id === productId);
       if (!product) return;
@@ -696,6 +809,7 @@
       activeModalProduct = product;
       selectedColor = null;
       modalQuantity = 1;
+      resetAccordions();
 
       document.getElementById('modal-title').innerText = product.name;
       document.getElementById('modal-price').innerText = formatIDR(product.price);
@@ -707,6 +821,11 @@
       document.getElementById('modal-qty').innerText = modalQuantity;
       document.getElementById('selected-color-label').innerText = 'Select Color';
       document.getElementById('validation-warning').classList.add('hidden');
+
+      const detailsList = document.getElementById('modal-details-list');
+      if (product.details && product.details.length > 0) {
+        detailsList.innerHTML = product.details.map(d => `<li>${d}</li>`).join('');
+      }
 
       const colorContainer = document.getElementById('modal-color-container');
       colorContainer.innerHTML = '';
@@ -779,6 +898,15 @@
           qty: modalQuantity
         });
       }
+      cart.push({
+          id: activeModalProduct.id,
+          name: activeModalProduct.name,
+          price: activeModalProduct.price,
+          image: activeModalProduct.image1,
+          color: selectedColor,
+          size: 'All Size',
+          qty: modalQuantity
+        });
 
       saveCart();
       closeProductModal();
@@ -865,7 +993,7 @@
                 </button>
               </div>
               <p class="text-[10px] text-[#857568] uppercase tracking-wider font-mono mt-0.5">
-                Color: ${item.color}
+                Color: ${item.color} • Size: ${item.size || 'All Size'}
               </p>
               <p class="font-serif italic text-sm text-[#45372D] mt-1">${formatIDR(item.price)}</p>
             </div>
@@ -898,7 +1026,7 @@
       message += 'ORDER DETAILS:\n\n';
 
       cart.forEach((item) => {
-        message += `Produk: ${item.name}\nWarna: ${item.color}\nJumlah: ${item.qty}\nHarga: ${formatIDR(item.price)}\nSubtotal: ${formatIDR(item.price * item.qty)}\n\n`;
+        message += `Produk: ${item.name}\nWarna: ${item.color}\nUkuran: ${item.size || 'All Size'}\nJumlah: ${item.qty}\nHarga: ${formatIDR(item.price)}\nSubtotal: ${formatIDR(item.price * item.qty)}\n\n`;
       });
 
       message += `TOTAL: ${formatIDR(grandTotal)}\n\n`;
