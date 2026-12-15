@@ -142,9 +142,18 @@
         </a>
       </div>
 
-      <!-- Right: Shopping Bag -->
-      <div class="flex items-center justify-end space-x-3 sm:space-x-5 md:space-x-8 flex-1 z-10">
-        <button aria-label="Shopping Bag" class="relative group p-1 -mr-1 flex items-center space-x-1.5 sm:space-x-2 focus:outline-none" id="cart-btn">
+      <!-- Right: Search & Shopping Bag -->
+      <div class="flex items-center justify-end space-x-3 sm:space-x-5 md:space-x-6 flex-1 z-10">
+        <!-- Search Trigger Button -->
+        <button aria-label="Search Products" class="group p-1 flex items-center focus:outline-none hover:opacity-75 transition-opacity" id="search-btn" type="button">
+          <svg class="w-5 h-5 stroke-current stroke-[1.5] fill-none transition-transform duration-300 group-hover:scale-105" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Shopping Bag -->
+        <button aria-label="Shopping Bag" class="relative group p-1 -mr-1 flex items-center space-x-1.5 sm:space-x-2 focus:outline-none" id="cart-btn" type="button">
           <svg class="w-5 h-5 stroke-current stroke-[1.5] fill-none transition-transform duration-300 group-hover:scale-105" viewBox="0 0 24 24">
             <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
             <line x1="3" x2="21" y1="6" y2="6"></line>
@@ -168,6 +177,39 @@
       </nav>
     </div>
   </header>
+
+  <!-- ========================================================
+       SEARCH BAR OVERLAY
+       ======================================================== -->
+  <div class="fixed inset-x-0 top-0 z-[130] bg-[#FAF7F2] text-[#5C4B3E] border-b border-[#5C4B3E]/15 shadow-xl transform -translate-y-full opacity-0 pointer-events-none transition-all duration-300" id="search-bar-overlay">
+    <div class="max-w-[1000px] mx-auto px-4 sm:px-6 md:px-12 py-5 sm:py-6">
+      <div class="flex items-center gap-3 border-b border-[#5C4B3E]/30 pb-3">
+        <svg class="w-5 h-5 text-[#857568] shrink-0 stroke-current stroke-[1.5] fill-none" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
+        </svg>
+        <input
+          autocomplete="off"
+          class="w-full bg-transparent border-0 focus:ring-0 text-sm sm:text-base font-sans text-[#45372D] placeholder-[#857568]/70 px-1"
+          id="search-input"
+          placeholder="Search cardigan, color (e.g., Black, Navy, Pink)..."
+          type="text"
+        >
+        <button class="hidden text-[10px] uppercase tracking-widest text-[#857568] hover:text-[#5C4B3E] px-2 py-1" id="clear-search-btn" type="button">
+          Clear
+        </button>
+        <button aria-label="Close Search" class="text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1 pl-2 border-l border-[#5C4B3E]/20" id="close-search-btn" type="button">
+          <span class="hidden sm:inline">Close</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Live Search Instant Preview Results -->
+      <div class="mt-4 max-h-[60vh] overflow-y-auto divide-y divide-[#5C4B3E]/10" id="search-results-preview"></div>
+    </div>
+  </div>
 
   <!-- ========================================================
        MOBILE FULLSCREEN OVERLAY NAVIGATION
@@ -324,6 +366,7 @@
           </span>
         </div>
       </div>
+    </div>
   </section>
 
   <!-- ========================================================
@@ -387,7 +430,11 @@
         <div class="space-y-3">
           <p class="text-[10px] tracking-ultra text-[#CBBBA8] uppercase font-mono">Information</p>
           <ul class="text-xs space-y-2.5 text-[#EDE0D1]/80 font-light">
-            <li><a class="hover:text-white transition-colors" href="#story">About Us</a></li>
+            <li>
+              <button type="button" id="open-about-btn" class="hover:text-white transition-colors text-left cursor-pointer focus:outline-none">
+                About Us
+              </button> 
+            </li>
             <li><a class="hover:text-white transition-colors" href="javascript:void(0)" onclick="openCart()">Order &amp; Shipping</a></li>
             <li><a class="hover:text-white transition-colors" href="https://wa.me/6282323047834" target="_blank">WhatsApp Concierge</a></li>
             <li>
@@ -401,9 +448,9 @@
         <div class="col-span-2 sm:col-span-1 space-y-3">
           <p class="text-[10px] tracking-ultra text-[#CBBBA8] uppercase font-mono">Social &amp; Press</p>
           <ul class="text-xs space-y-2.5 text-[#EDE0D1]/80 font-light">
-            <li><a class="hover:text-white transition-colors" href="https://www.instagram.com/maise.label?gwpx=OWNwM2lnaTFydHRm">Instagram @maise.label</a></li>
-            <li><a class="hover:text-white transition-colors" href="https://www.tiktok.com/@maise.label?_r=1&_t=ZS-9BwirrkEZcs">TikTok @maise.label</a></li>
-            <li><a class="hover:text-white transition-colors" href="shopee.co.id/maise.label">Shopee maise.label</a></li>
+            <li><a class="hover:text-white transition-colors" href="https://www.instagram.com/maise.label?gwpx=OWNwM2lnaTFydHRm" target="_blank">Instagram @maise.label</a></li>
+            <li><a class="hover:text-white transition-colors" href="https://www.tiktok.com/@maise.label?_r=1&_t=ZS-9BwirrkEZcs" target="_blank">TikTok @maise.label</a></li>
+            <li><a class="hover:text-white transition-colors" href="https://shopee.co.id/maise.label" target="_blank">Shopee maise.label</a></li>
           </ul>
         </div>
       </div>
@@ -640,6 +687,49 @@
   </div>
 
   <!-- ========================================================
+       ABOUT US MODAL
+       ======================================================== -->
+  <div class="fixed inset-0 z-[150] opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-3 sm:p-6 lg:p-10" id="about-modal">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-[#45372D]/70 blur-backdrop" id="about-backdrop"></div>
+    
+    <!-- Modal Window -->
+    <div class="relative bg-[#FAF7F2] max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-[#5C4B3E]/20 z-10 p-6 sm:p-10 md:p-12 transition-transform duration-300 scale-95" id="about-modal-container">
+      <!-- Close Button -->
+      <button type="button" id="close-about-btn" class="sticky top-0 float-right bg-[#FAF7F2] px-3 py-1.5 text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1 z-50 cursor-pointer focus:outline-none">
+        <span>Close</span>
+        <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      </button>
+
+      <!-- Header Modal -->
+      <div class="border-b border-[#5C4B3E]/15 pb-6 mb-6 clear-both text-center">
+        <p class="text-[9px] sm:text-[10px] tracking-ultra uppercase text-[#857568] mb-2 font-mono">Our Story</p>
+        <h3 class="font-serif text-3xl sm:text-4xl font-normal uppercase tracking-wide text-[#5C4B3E]">ABOUT MAISÉ</h3>
+      </div>
+
+      <!-- Konten About MAISÉ -->
+      <div class="space-y-5 text-xs sm:text-sm text-[#45372D]/90 leading-relaxed font-light text-center max-w-lg mx-auto">
+        <p>
+          <strong class="font-medium text-[#5C4B3E]">MAISÉ</strong> is a modern womenswear brand inspired by timeless elegance and feminine grace. We believe in the beauty of simplicity, thoughtful details, and effortless style.
+        </p>
+
+        <p>
+          Through thoughtfully curated collections, we aim to make every woman feel confident, comfortable, and beautiful in her own way.
+        </p>
+
+        <!-- Penutup Modal -->
+        <div class="pt-6 border-t border-[#5C4B3E]/15 mt-6">
+          <p class="font-serif italic text-base sm:text-lg text-[#5C4B3E]">
+            MAISÉ — The Art Of Modesty.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ========================================================
        7 & 8. SHOPPING CART DRAWER & WHATSAPP CHECKOUT
        ======================================================== -->
   <div class="fixed inset-0 z-[110] opacity-0 pointer-events-none transition-all duration-400 flex justify-end" id="cart-drawer">
@@ -716,6 +806,12 @@
           'Brown': ['assets/6.png', 'assets/7.png', 'assets/8.png'],
           'Gray': ['assets/9.png', 'assets/10.png']
         },
+        stock: {
+          'Black': 3,
+          'Navy': 3,
+          'Brown': 3,
+          'Gray': 3
+        },
         description: 'A timeless statement with a touch of elegance. Featuring an artistic swan and nature-inspired pattern in contrasting tones, complemented by a flattering V-neckline and delicate button details. Perfect for adding a unique yet effortlessly chic touch to your everyday look.',
         details: [
           'Material: Cotton Knit Premium',
@@ -737,6 +833,12 @@
           'Butter Yellow': ['assets/13.png', 'assets/14.png'],
           'Black': ['assets/15.png', 'assets/16.png'],
           'Baby Pink': ['assets/17.png', 'assets/18.png']
+        },
+        stock: {
+          'Dark Gray': 1,
+          'Butter Yellow': 1,
+          'Black': 1,
+          'Baby Pink': 1
         },
         description: 'Featuring delicate rhinestone embellishments across the front, a classic round neckline, and a timeless button-down design. A perfect blend of understated charm and everyday sophistication.',
         details: [
@@ -760,6 +862,12 @@
           'Ash Gray': ['assets/31.png', 'assets/32.png'],
           'Black': ['assets/33.png', 'assets/34.png']
         },
+        stock: {
+          'Brown': 3,
+          'Navy': 3,
+          'Ash Gray': 3,
+          'Black': 3
+        },
         description: 'Featuring delicate floral embroidery on a classic silhouette, complemented by a round neckline and elegant button closure. A perfect blend of simplicity and femininity for an effortlessly graceful look.',
         details: [
           'Material: Cotton Knit Premium',
@@ -782,6 +890,12 @@
           'Ash Gray': ['assets/23.png', 'assets/24.png'],
           'Butter Yellow': ['assets/25.png', 'assets/26.png']
         },
+        stock: {
+          'Soft Blue': 3,
+          'Baby Pink': 3,
+          'Ash Gray': 3,
+          'Butter Yellow': 3
+        },
         description: 'Designed with a soft, minimalist silhouette, featuring intricate lace detailing along the button closure and neckline. A timeless piece that brings a subtle feminine charm to your everyday look.',
         details: [
           'Material: Cotton Knit Premium',
@@ -803,6 +917,12 @@
           'Brown': ['assets/37.png', 'assets/38.png'],
           'Black': ['assets/39.png', 'assets/40.png'],
           'Dark Gray': ['assets/41.png', 'assets/42.png']
+        },
+        stock: {
+          'Sand': 2,
+          'Brown': 2,
+          'Black': 2,
+          'Dark Gray': 2
         },
         description: 'Featuring a beautiful cable-knit texture, delicate gold-tone button details, and a charming ruffle hem. A sophisticated yet graceful piece that adds a timeless touch to your everyday style.',
         details: [
@@ -844,6 +964,11 @@
       return 'Rp ' + amount.toLocaleString('id-ID');
     }
 
+    function getTotalStock(product) {
+      if (!product.stock) return 99;
+      return Object.values(product.stock).reduce((sum, val) => sum + val, 0);
+    }
+
     function renderCatalog() {
       const grid = document.getElementById('product-grid');
       grid.innerHTML = '';
@@ -871,21 +996,31 @@
       }
 
       filtered.forEach(product => {
+        const totalStock = getTotalStock(product);
+        const isAllSoldOut = totalStock <= 0;
+
         const card = document.createElement('div');
         card.className = 'group flex flex-col cursor-pointer';
         card.innerHTML = `
           <div class="relative aspect-[3/4] bg-[#E2D5C5] overflow-hidden mb-3 sm:mb-4" onclick="openProductDetail('${product.id}')">
-            <img src="${product.image1}" alt="${product.name}" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0">
-            <img src="${product.image2}" alt="${product.name} Alternative" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500 scale-105 group-hover:scale-100 transition-transform">
-            ${product.badge ? `<span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#FAF7F2]/90 blur-backdrop text-[#5C4B3E] text-[8px] sm:text-[9px] uppercase tracking-widest sm:tracking-ultra px-2 sm:px-2.5 py-0.5 sm:py-1 font-mono font-medium">${product.badge}</span>` : ''}
+            <img src="${product.image1}" alt="${product.name}" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0 ${isAllSoldOut ? 'opacity-65 grayscale-[30%]' : ''}">
+            <img src="${product.image2}" alt="${product.name} Alternative" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500 scale-105 group-hover:scale-100 transition-transform ${isAllSoldOut ? 'grayscale-[30%]' : ''}">
+            
+            ${isAllSoldOut
+              ? `<span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#45372D] text-[#EDE0D1] text-[8px] sm:text-[9px] uppercase tracking-widest sm:tracking-ultra px-2 sm:px-2.5 py-0.5 sm:py-1 font-mono font-medium">SOLD OUT</span>`
+              : (product.badge ? `<span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-[#FAF7F2]/90 blur-backdrop text-[#5C4B3E] text-[8px] sm:text-[9px] uppercase tracking-widest sm:tracking-ultra px-2 sm:px-2.5 py-0.5 sm:py-1 font-mono font-medium">${product.badge}</span>` : '')
+            }
+
             <button type="button" onclick="event.stopPropagation(); openProductDetail('${product.id}')" class="hidden md:block absolute bottom-0 left-0 right-0 bg-[#5C4B3E] text-[#EDE0D1] text-[10px] uppercase tracking-[0.2em] py-3.5 text-center font-medium opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-              Quick View &amp; Add
+              ${isAllSoldOut ? 'View Details (Sold Out)' : 'Quick View & Add'}
             </button>
           </div>
           <div class="flex flex-col flex-1" onclick="openProductDetail('${product.id}')">
             <div class="flex items-center space-x-1.5 mb-1 sm:mb-1.5">
               ${product.colors.map(c => `<span class="w-2 h-2 rounded-full border border-[#5C4B3E]/25" title="${c}" style="background-color: ${getColorHex(c)}"></span>`).join('')}
-              <span class="text-[8px] sm:text-[9px] text-[#857568] uppercase font-mono ml-1">${product.colors.length} shades</span>
+              <span class="text-[8px] sm:text-[9px] text-[#857568] uppercase font-mono ml-1">
+                ${isAllSoldOut ? 'Out of stock' : `${product.colors.length} shades`}
+              </span>
             </div>
             <h4 class="font-serif text-base sm:text-lg md:text-xl font-normal uppercase tracking-wide text-[#5C4B3E] group-hover:text-[#857568] transition-colors leading-snug">
               ${product.name}
@@ -1001,13 +1136,28 @@
       modalQuantity = 1;
       resetAccordions();
 
+      const totalStock = getTotalStock(product);
+      const isAllSoldOut = totalStock <= 0;
+      const addBtn = document.getElementById('modal-add-to-bag-btn');
+
       document.getElementById('modal-title').innerText = product.name;
       document.getElementById('modal-price').innerText = formatIDR(product.price);
       document.getElementById('modal-desc').innerText = product.description;
-      document.getElementById('modal-badge').innerText = product.badge || 'EDITORIAL';
+      document.getElementById('modal-badge').innerText = isAllSoldOut ? 'SOLD OUT' : (product.badge || 'EDITORIAL');
       document.getElementById('modal-qty').innerText = modalQuantity;
-      document.getElementById('selected-color-label').innerText = 'Select Color';
+      document.getElementById('selected-color-label').innerText = isAllSoldOut ? 'Out of Stock' : 'Select Color';
       document.getElementById('validation-warning').classList.add('hidden');
+
+      // Atur status tombol Add to Bag jika seluruh stok produk habis
+      if (isAllSoldOut) {
+        addBtn.innerText = 'Sold Out';
+        addBtn.disabled = true;
+        addBtn.classList.add('opacity-40', 'cursor-not-allowed');
+      } else {
+        addBtn.innerText = 'Add to Bag';
+        addBtn.disabled = false;
+        addBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+      }
 
       const firstColor = product.colors[0];
       const initialImages = (product.colorImages && product.colorImages[firstColor])
@@ -1023,21 +1173,39 @@
       const colorContainer = document.getElementById('modal-color-container');
       colorContainer.innerHTML = '';
       product.colors.forEach(col => {
+        const colStock = product.stock ? (product.stock[col] ?? 0) : 99;
+        const isOutOfStock = colStock <= 0;
+
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'px-3 py-1.5 border border-[#5C4B3E]/30 text-xs font-mono uppercase text-[#5C4B3E] hover:border-[#5C4B3E] transition-colors';
-        btn.innerText = col;
-        btn.onclick = () => {
-          selectedColor = col;
-          document.getElementById('selected-color-label').innerText = col;
-          colorContainer.querySelectorAll('button').forEach(b => b.classList.remove('bg-[#5C4B3E]', 'text-[#EDE0D1]'));
-          btn.classList.add('bg-[#5C4B3E]', 'text-[#EDE0D1]');
-          document.getElementById('validation-warning').classList.add('hidden');
 
-          if (product.colorImages && product.colorImages[col]) {
-            renderModalThumbnails(product.colorImages[col]);
-          }
-        };
+        if (isOutOfStock) {
+          // Warna yang habis dicoret dan tidak bisa dipesan
+          btn.className = 'px-3 py-1.5 border border-[#5C4B3E]/15 text-xs font-mono uppercase text-[#857568]/60 line-through cursor-not-allowed bg-[#EFE8DF]/50';
+          btn.innerText = `${col} (Habis)`;
+          btn.onclick = () => {
+            if (product.colorImages && product.colorImages[col]) {
+              renderModalThumbnails(product.colorImages[col]);
+            }
+            showToast(`Maaf, warna ${col} sudah habis.`);
+          };
+        } else {
+          btn.className = 'px-3 py-1.5 border border-[#5C4B3E]/30 text-xs font-mono uppercase text-[#5C4B3E] hover:border-[#5C4B3E] transition-colors';
+          btn.innerText = col;
+          btn.onclick = () => {
+            selectedColor = col;
+            modalQuantity = 1;
+            document.getElementById('modal-qty').innerText = modalQuantity;
+            document.getElementById('selected-color-label').innerText = `${col} (Stok: ${colStock})`;
+            colorContainer.querySelectorAll('button').forEach(b => b.classList.remove('bg-[#5C4B3E]', 'text-[#EDE0D1]'));
+            btn.classList.add('bg-[#5C4B3E]', 'text-[#EDE0D1]');
+            document.getElementById('validation-warning').classList.add('hidden');
+
+            if (product.colorImages && product.colorImages[col]) {
+              renderModalThumbnails(product.colorImages[col]);
+            }
+          };
+        }
         colorContainer.appendChild(btn);
       });
 
@@ -1061,6 +1229,111 @@
     // ========================================================
     // TERMS & CONDITIONS MODAL LOGIC
     // ========================================================
+    // ========================================================
+    // ABOUT US MODAL LOGIC
+    // ========================================================
+    const aboutModal = document.getElementById('about-modal');
+    const aboutContainer = document.getElementById('about-modal-container');
+    const openAboutBtn = document.getElementById('open-about-btn');
+    const closeAboutBtn = document.getElementById('close-about-btn');
+    const aboutBackdrop = document.getElementById('about-backdrop');
+
+    function openAboutModal() {
+      if (!aboutModal || !aboutContainer) return;
+      aboutContainer.scrollTop = 0;
+      aboutModal.classList.remove('opacity-0', 'pointer-events-none');
+      aboutContainer.classList.remove('scale-95');
+      aboutContainer.classList.add('scale-100');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAboutModal() {
+      if (!aboutModal || !aboutContainer) return;
+      aboutModal.classList.add('opacity-0', 'pointer-events-none');
+      aboutContainer.classList.add('scale-95');
+      aboutContainer.classList.remove('scale-100');
+      document.body.style.overflow = '';
+    }
+
+    if (openAboutBtn) openAboutBtn.addEventListener('click', openAboutModal);
+    if (closeAboutBtn) closeAboutBtn.addEventListener('click', closeAboutModal);
+    if (aboutBackdrop) aboutBackdrop.addEventListener('click', closeAboutModal);
+
+    // ========================================================
+    // SEARCH BAR LOGIC (Live Preview + Filter Catalog)
+    // ========================================================
+    const searchBtn = document.getElementById('search-btn');
+    const closeSearchBtn = document.getElementById('close-search-btn');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const searchOverlay = document.getElementById('search-bar-overlay');
+    const searchInput = document.getElementById('search-input');
+    const searchPreview = document.getElementById('search-results-preview');
+
+    function openSearchBar() {
+      searchOverlay.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+      setTimeout(() => searchInput.focus(), 150);
+    }
+
+    function closeSearchBar() {
+      searchOverlay.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+    }
+
+    function handleLiveSearch(keyword) {
+      const q = keyword.trim().toLowerCase();
+
+      if (q.length > 0) {
+        clearSearchBtn.classList.remove('hidden');
+      } else {
+        clearSearchBtn.classList.add('hidden');
+        searchPreview.innerHTML = '';
+        return;
+      }
+
+      const matches = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.colors.some(c => c.toLowerCase().includes(q))
+      );
+
+      if (matches.length === 0) {
+        searchPreview.innerHTML = `
+          <div class="py-6 text-center text-xs text-[#857568] italic font-serif text-base">
+            No pieces found matching "${keyword}".
+          </div>
+        `;
+        return;
+      }
+
+      searchPreview.innerHTML = matches.map(item => `
+        <div onclick="closeSearchBar(); openProductDetail('${item.id}')" class="py-3 flex items-center justify-between hover:bg-[#EFE8DF]/60 px-2 cursor-pointer transition-colors">
+          <div class="flex items-center space-x-3.5">
+            <img src="${item.image1}" alt="${item.name}" class="w-11 h-14 object-cover bg-[#EFE8DF]">
+            <div>
+              <h5 class="font-serif text-base uppercase text-[#5C4B3E]">${item.name}</h5>
+              <p class="text-[10px] font-mono uppercase text-[#857568]">${item.colors.join(' • ')}</p>
+            </div>
+          </div>
+          <span class="font-serif italic text-sm text-[#45372D]">${formatIDR(item.price)}</span>
+        </div>
+      `).join('');
+    }
+
+    if (searchBtn) searchBtn.addEventListener('click', openSearchBar);
+    if (closeSearchBtn) closeSearchBtn.addEventListener('click', closeSearchBar);
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        handleLiveSearch('');
+        searchInput.focus();
+      });
+    }
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => handleLiveSearch(e.target.value));
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSearchBar();
+      });
+    }
+    
     const termsModal = document.getElementById('terms-modal');
     const termsContainer = document.getElementById('terms-modal-container');
     const openTermsBtn = document.getElementById('open-terms-btn');
@@ -1089,6 +1362,16 @@
     if (termsBackdrop) termsBackdrop.addEventListener('click', closeTermsModal);
 
     function updateModalQty(delta) {
+      if (!activeModalProduct) return;
+      const maxStock = (selectedColor && activeModalProduct.stock)
+        ? (activeModalProduct.stock[selectedColor] ?? 99)
+        : 99;
+
+      if (modalQuantity + delta > maxStock) {
+        showToast(`Stok ${selectedColor} hanya tersisa ${maxStock} pcs.`);
+        return;
+      }
+
       modalQuantity = Math.max(1, modalQuantity + delta);
       document.getElementById('modal-qty').innerText = modalQuantity;
     }
@@ -1096,7 +1379,25 @@
     function executeAddToBagFromModal() {
       const warning = document.getElementById('validation-warning');
       if (!selectedColor) {
+        warning.innerText = 'Please choose your preferred Color before adding to bag.';
         warning.classList.remove('hidden');
+        return;
+      }
+
+      const maxStock = activeModalProduct.stock ? (activeModalProduct.stock[selectedColor] ?? 99) : 99;
+      if (maxStock <= 0) {
+        showToast(`Maaf, warna ${selectedColor} sudah habis.`);
+        return;
+      }
+
+      const existingIdx = cart.findIndex(item => 
+        item.id === activeModalProduct.id && 
+        item.color === selectedColor
+      );
+
+      const currentQtyInCart = existingIdx > -1 ? cart[existingIdx].qty : 0;
+      if (currentQtyInCart + modalQuantity > maxStock) {
+        showToast(`Maksimal pembelian untuk warna ${selectedColor} adalah ${maxStock} pcs (sudah ada ${currentQtyInCart} di keranjang).`);
         return;
       }
 
@@ -1105,11 +1406,6 @@
       const selectedImage = (activeModalProduct.colorImages && activeModalProduct.colorImages[selectedColor])
         ? activeModalProduct.colorImages[selectedColor][0]
         : activeModalProduct.image1;
-
-      const existingIdx = cart.findIndex(item => 
-        item.id === activeModalProduct.id && 
-        item.color === selectedColor
-      );
 
       if (existingIdx > -1) {
         cart[existingIdx].qty += modalQuantity;
