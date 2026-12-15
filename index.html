@@ -80,6 +80,32 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    .maise-footer-note {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #e5dfd7; /* Garis tipis senada dengan garis Description/Details */
+  text-align: center;
+  color: #5a4a3f; /* Warna cokelat tua senada dengan tombol ADD TO BAG */
+}
+
+.maise-footer-note p {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+}
+
+.maise-footer-note strong {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.maise-footer-note .sub-note {
+  font-style: italic;
+  font-size: 12px;
+  color: #8c7d72; /* Warna cokelat yang sedikit lebih lembut untuk baris kedua */
+  margin-top: 2px;
+}
   </style>
 </head>
 <body class="bg-[#FAF7F2] text-[#45372D] font-sans antialiased selection:bg-[#EDE0D1] selection:text-[#45372D] relative overflow-x-hidden">
@@ -134,10 +160,10 @@
       <nav class="max-w-[1400px] mx-auto px-6 py-2.5 nav-transition flex items-center justify-center space-x-8 lg:space-x-10 text-[10px] uppercase tracking-[0.22em] font-medium" id="subnav-links">
         <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#hero">Home</a>
         <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('ALL')">New Arrivals</a>
-        <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('DRESSES')">Dresses</a>
-        <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('TOPS')">Tops &amp; Shirts</a>
-        <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('PANTS')">Bottoms</a>
+        <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('TOPS')">Tops</a>
         <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('COORDS')">Blouse</a>
+        <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('DRESSES')">Dresses</a>
+        <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('PANTS')">Pants</a>
         <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#story">About Us</a>
       </nav>
     </div>
@@ -163,10 +189,10 @@
         <ul class="space-y-2.5 font-serif text-2xl sm:text-3xl font-light">
           <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#hero"><span class="text-[10px] font-mono text-[#CBBBA8]">01</span><span>Home</span></a></li>
           <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('ALL')"><span class="text-[10px] font-mono text-[#CBBBA8]">02</span><span>New Arrivals</span></a></li>
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('DRESSES')"><span class="text-[10px] font-mono text-[#CBBBA8]">03</span><span>Dresses</span></a></li>
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('TOPS')"><span class="text-[10px] font-mono text-[#CBBBA8]">04</span><span>Tops &amp; Shirts</span></a></li>
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('PANTS')"><span class="text-[10px] font-mono text-[#CBBBA8]">05</span><span>Bottoms</span></a></li>
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('COORDS')"><span class="text-[10px] font-mono text-[#CBBBA8]">06</span><span>Blouse</span></a></li>
+          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('TOPS')"><span class="text-[10px] font-mono text-[#CBBBA8]">03</span><span>Tops</span></a></li>
+          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('COORDS')"><span class="text-[10px] font-mono text-[#CBBBA8]">04</span><span>Blouse</span></a></li>
+          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('DRESSES')"><span class="text-[10px] font-mono text-[#CBBBA8]">05</span><span>Dresses</span></a></li>
+          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('PANTS')"><span class="text-[10px] font-mono text-[#CBBBA8]">06</span><span>Pants</span></a></li>
           <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#story"><span class="text-[10px] font-mono text-[#CBBBA8]">07</span><span>About Us</span></a></li>
         </ul>
       </div>
@@ -199,24 +225,24 @@
        ======================================================== -->
   <section class="relative w-full h-[100svh] min-h-[620px] md:min-h-[700px] flex items-center justify-center overflow-hidden" id="hero">
     <!-- Hero Image Background -->
-    <img alt="MAISÉ Luxury Women's Resort Collection" class="absolute inset-0 w-full h-full object-cover object-center scale-105 animate-[pulse_10s_ease-in-out_infinite]" src="foto1.jpeg" style="animation-duration: 20s;">
-    <!-- Warm Umber Editorial Vignette Overlay -->
-    <div class="absolute inset-0 bg-gradient-to-t from-[#45372D]/85 via-[#5C4B3E]/45 to-[#45372D]/65"></div>
+<!-- SESUDAH (ganti object-center menjadi object-top) -->
+<img alt="MAISÉ Luxury Women's Resort Collection" class="absolute inset-0 w-full h-full object-cover object-top md:object-center scale-105 animate-[pulse_10s_ease-in-out_infinite]" src="coverutama.jpeg" style="animation-duration: 20s;">    
+<div class="absolute inset-0 bg-gradient-to-t from-[#45372D]/85 via-[#5C4B3E]/45 to-[#45372D]/65"></div>
     <div class="absolute inset-0 bg-[#5C4B3E]/15"></div>
     <!-- Editorial Hero Typography -->
     <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 text-center text-[#EDE0D1] flex flex-col items-center mt-10 md:mt-16">
       <div class="inline-flex items-center space-x-2.5 sm:space-x-3 mb-4 sm:mb-6">
         <span class="w-5 sm:w-8 h-[1px] bg-[#EDE0D1]/70"></span>
         <span class="text-[9px] sm:text-xs tracking-[0.25em] sm:tracking-[0.35em] uppercase font-sans font-light text-[#EDE0D1]">
-          Maise Collection • SS 2026
+          WHIMSY COLLECTION
         </span>
         <span class="w-5 sm:w-8 h-[1px] bg-[#EDE0D1]/70"></span>
       </div>
-      <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-[0.08em] leading-[1.08] uppercase mb-5 sm:mb-6 text-balance text-[#FAF7F2]">
-        THE ART<br><span class="italic font-light text-[#EDE0D1]">OF MODESTY</span>
+      <h2 class="font-serif text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-normal tracking-[0.18em] leading-none uppercase mb-5 sm:mb-6 text-[#FAF7F2]">
+        MAISÉ
       </h2>
       <p class="max-w-xl text-xs sm:text-sm md:text-base text-[#EDE0D1]/90 font-light leading-relaxed tracking-wider mb-8 sm:mb-10 px-2 text-balance">
-        Discover graceful feminine silhouettes crafted from pure raw flax linen, breathable silks, and relaxed tailoring designed for mindful modern women.
+        Created with love and inspired by the beauty of femininity, each piece is thoughtfully curated to celebrate individuality, confidence, and quiet elegance. More than just style, it is about embracing who you are, finding beauty in simplicity, and feeling beautiful in every moment.
       </p>
       <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto px-4 sm:px-0">
         <a class="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 bg-[#EDE0D1] text-[#45372D] text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-medium hover:bg-[#FAF7F2] transition-all duration-300 shadow-2xl" href="#catalog">
@@ -247,45 +273,22 @@
       </p>
     </div>
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 md:gap-8">
-      <!-- Category 1: DRESSES -->
-      <div class="group relative overflow-hidden bg-[#EFE8DF] cursor-pointer aspect-[3/4] flex flex-col justify-end p-4 sm:p-8" onclick="filterCategory('DRESSES')">
-        <img alt="Luxury Resort Dresses" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-95" src="foto1.jpeg">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#45372D]/85 via-transparent to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
-        <div class="relative z-10 text-[#FAF7F2] transform transition-transform duration-300 group-hover:-translate-y-1">
-          <span class="text-[8px] sm:text-[9px] uppercase tracking-widest sm:tracking-ultra text-[#EDE0D1] block mb-1">Architectural Flow</span>
-          <h4 class="font-serif text-lg sm:text-2xl md:text-3xl uppercase tracking-wider sm:tracking-widest mb-2 sm:mb-3 leading-tight">DRESSES</h4>
-          <span class="inline-flex items-center text-[9px] sm:text-[10px] uppercase tracking-widest text-[#EDE0D1] font-medium border-b border-[#EDE0D1]/60 pb-0.5 sm:pb-1 group-hover:border-[#EDE0D1] transition-all">
-            Shop Now →
-          </span>
-        </div>
-      </div>
-      <!-- Category 2: LINEN TOPS & SHIRTS -->
+      <!-- Category 1: TOPS -->
       <div class="group relative overflow-hidden bg-[#EFE8DF] cursor-pointer aspect-[3/4] flex flex-col justify-end p-4 sm:p-8" onclick="filterCategory('TOPS')">
-        <img alt="Linen Tops and Shirts" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-95" src="foto2.jpeg">
+        <img alt="Linen Tops and Shirts" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-95" src="covertops.jpeg">
         <div class="absolute inset-0 bg-gradient-to-t from-[#45372D]/85 via-transparent to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
         <div class="relative z-10 text-[#FAF7F2] transform transition-transform duration-300 group-hover:-translate-y-1">
-          <span class="text-[8px] sm:text-[9px] uppercase tracking-widest sm:tracking-ultra text-[#EDE0D1] block mb-1">Pure Flax</span>
-          <h4 class="font-serif text-lg sm:text-2xl md:text-3xl uppercase tracking-wider sm:tracking-widest mb-2 sm:mb-3 leading-tight">TOPS &amp; SHIRTS</h4>
+          <span class="text-[8px] sm:text-[9px] uppercase tracking-widest sm:tracking-ultra text-[#EDE0D1] block mb-1">KNIT & NUANCE</span>
+          <h4 class="font-serif text-lg sm:text-2xl md:text-3xl uppercase tracking-wider sm:tracking-widest mb-2 sm:mb-3 leading-tight">TOPS</h4>
           <span class="inline-flex items-center text-[9px] sm:text-[10px] uppercase tracking-widest text-[#EDE0D1] font-medium border-b border-[#EDE0D1]/60 pb-0.5 sm:pb-1 group-hover:border-[#EDE0D1] transition-all">
             Shop Now →
           </span>
         </div>
       </div>
-      <!-- Category 3: RESORT BOTTOMS -->
-      <div class="group relative overflow-hidden bg-[#EFE8DF] cursor-pointer aspect-[3/4] flex flex-col justify-end p-4 sm:p-8" onclick="filterCategory('PANTS')">
-        <img alt="Resort Bottoms and Trousers" class="absolute inset-0 w-full h-full object-cover object-bottom transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-95" src="foto3.jpeg">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#45372D]/85 via-transparent to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
-        <div class="relative z-10 text-[#FAF7F2] transform transition-transform duration-300 group-hover:-translate-y-1">
-          <span class="text-[8px] sm:text-[9px] uppercase tracking-widest sm:tracking-ultra text-[#EDE0D1] block mb-1">Fluid &amp; Tailored</span>
-          <h4 class="font-serif text-lg sm:text-2xl md:text-3xl uppercase tracking-wider sm:tracking-widest mb-2 sm:mb-3 leading-tight">BOTTOMS</h4>
-          <span class="inline-flex items-center text-[9px] sm:text-[10px] uppercase tracking-widest text-[#EDE0D1] font-medium border-b border-[#EDE0D1]/60 pb-0.5 sm:pb-1 group-hover:border-[#EDE0D1] transition-all">
-            Shop Now →
-          </span>
-        </div>
-      </div>
-      <!-- Category 4: BLOUSE -->
+
+      <!-- Category 2: BLOUSE -->
       <div class="group relative overflow-hidden bg-[#EFE8DF] cursor-pointer aspect-[3/4] flex flex-col justify-end p-4 sm:p-8" onclick="filterCategory('COORDS')">
-        <img alt="Atelier Blouse" class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-95" src="foto4.jpeg">
+        <img alt="Atelier Blouse" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-95" src="comingsoon.jpeg">
         <div class="absolute inset-0 bg-gradient-to-t from-[#45372D]/85 via-transparent to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
         <div class="relative z-10 text-[#FAF7F2] transform transition-transform duration-300 group-hover:-translate-y-1">
           <span class="text-[8px] sm:text-[9px] uppercase tracking-widest sm:tracking-ultra text-[#EDE0D1] block mb-1">Tailored Sets</span>
@@ -295,7 +298,32 @@
           </span>
         </div>
       </div>
-    </div>
+
+      <!-- Category 3: DRESSES -->
+      <div class="group relative overflow-hidden bg-[#EFE8DF] cursor-pointer aspect-[3/4] flex flex-col justify-end p-4 sm:p-8" onclick="filterCategory('DRESSES')">
+        <img alt="Luxury Resort Dresses" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-95" src="comingsoon.jpeg">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#45372D]/85 via-transparent to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+        <div class="relative z-10 text-[#FAF7F2] transform transition-transform duration-300 group-hover:-translate-y-1">
+          <span class="text-[8px] sm:text-[9px] uppercase tracking-widest sm:tracking-ultra text-[#EDE0D1] block mb-1">Architectural Flow</span>
+          <h4 class="font-serif text-lg sm:text-2xl md:text-3xl uppercase tracking-wider sm:tracking-widest mb-2 sm:mb-3 leading-tight">DRESSES</h4>
+          <span class="inline-flex items-center text-[9px] sm:text-[10px] uppercase tracking-widest text-[#EDE0D1] font-medium border-b border-[#EDE0D1]/60 pb-0.5 sm:pb-1 group-hover:border-[#EDE0D1] transition-all">
+            Shop Now →
+          </span>
+        </div>
+      </div>
+
+      <!-- Category 4: PANTS -->
+      <div class="group relative overflow-hidden bg-[#EFE8DF] cursor-pointer aspect-[3/4] flex flex-col justify-end p-4 sm:p-8" onclick="filterCategory('PANTS')">
+        <img alt="Resort Bottoms and Trousers" class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-95" src="comingsoon.jpeg">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#45372D]/85 via-transparent to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+        <div class="relative z-10 text-[#FAF7F2] transform transition-transform duration-300 group-hover:-translate-y-1">
+          <span class="text-[8px] sm:text-[9px] uppercase tracking-widest sm:tracking-ultra text-[#EDE0D1] block mb-1">Fluid &amp; Tailored</span>
+          <h4 class="font-serif text-lg sm:text-2xl md:text-3xl uppercase tracking-wider sm:tracking-widest mb-2 sm:mb-3 leading-tight">PANTS</h4>
+          <span class="inline-flex items-center text-[9px] sm:text-[10px] uppercase tracking-widest text-[#EDE0D1] font-medium border-b border-[#EDE0D1]/60 pb-0.5 sm:pb-1 group-hover:border-[#EDE0D1] transition-all">
+            Shop Now →
+          </span>
+        </div>
+      </div>
   </section>
 
   <!-- ========================================================
@@ -306,17 +334,17 @@
       <!-- Section Header with Category Tabs -->
       <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
         <p class="text-[9px] sm:text-[10px] tracking-ultra uppercase text-[#857568] mb-2 font-mono">Current Drop</p>
-        <h3 class="font-serif text-3xl sm:text-4xl md:text-6xl font-normal uppercase tracking-wide mb-3 text-[#5C4B3E]">New Arrivals</h3>
+        <h3 class="font-serif text-3xl sm:text-4xl md:text-6xl font-normal uppercase tracking-wide mb-3 text-[#5C4B3E]">WHIMSY COLLECTION</h3>
         <p class="text-xs text-[#857568] tracking-wider uppercase font-light px-2">
-          Explore our latest women's collection designed for effortless modern elegance.
+          The Art Of Modesty
         </p>
         <!-- Dynamic Category Filter Pills -->
         <div class="flex items-center sm:justify-center gap-2 sm:gap-3 mt-6 sm:mt-8 text-[10px] sm:text-[11px] uppercase tracking-widest overflow-x-auto no-scrollbar pb-2 px-1">
           <button class="category-pill active-pill shrink-0 px-4 sm:px-5 py-2 border border-[#5C4B3E] bg-[#5C4B3E] text-[#EDE0D1] transition-all duration-300" onclick="filterCategory('ALL')">All Editions</button>
-          <button class="category-pill shrink-0 px-4 sm:px-5 py-2 border border-[#5C4B3E]/30 hover:border-[#5C4B3E] text-[#5C4B3E] transition-all duration-300" onclick="filterCategory('DRESSES')">Dresses</button>
           <button class="category-pill shrink-0 px-4 sm:px-5 py-2 border border-[#5C4B3E]/30 hover:border-[#5C4B3E] text-[#5C4B3E] transition-all duration-300" onclick="filterCategory('TOPS')">Tops</button>
-          <button class="category-pill shrink-0 px-4 sm:px-5 py-2 border border-[#5C4B3E]/30 hover:border-[#5C4B3E] text-[#5C4B3E] transition-all duration-300" onclick="filterCategory('PANTS')">Pants</button>
           <button class="category-pill shrink-0 px-4 sm:px-5 py-2 border border-[#5C4B3E]/30 hover:border-[#5C4B3E] text-[#5C4B3E] transition-all duration-300" onclick="filterCategory('COORDS')">Blouse</button>
+          <button class="category-pill shrink-0 px-4 sm:px-5 py-2 border border-[#5C4B3E]/30 hover:border-[#5C4B3E] text-[#5C4B3E] transition-all duration-300" onclick="filterCategory('DRESSES')">Dresses</button>
+          <button class="category-pill shrink-0 px-4 sm:px-5 py-2 border border-[#5C4B3E]/30 hover:border-[#5C4B3E] text-[#5C4B3E] transition-all duration-300" onclick="filterCategory('PANTS')">Pants</button>
         </div>
       </div>
       <!-- Products Grid: 2 cols on mobile, 3 on tablet, 4 on desktop -->
@@ -336,7 +364,7 @@
             <img alt="MAISÉ" class="h-32 sm:h-36 w-auto max-w-none object-contain -ml-7" src="maise.png">
           </div>
           <p class="text-xs text-[#EDE0D1]/75 max-w-sm leading-relaxed font-light">
-            Luxury modern women's resort and quiet luxury wardrobe essentials crafted for mindful living. Designed with feminine grace, tailored for timeless elegance.
+            A modern expression of feminine elegance, where thoughtful design meets effortless sophistication. Curated collections inspired by individuality, delicate details, and the beauty of everyday moments. Created to bring timeless charm and a sense of quiet confidence to every woman.
           </p>
           <div class="pt-1">
             <span class="inline-block text-[9px] uppercase tracking-ultra text-[#EDE0D1] border border-[#EDE0D1]/35 px-3 py-1">
@@ -348,11 +376,11 @@
         <div class="space-y-3">
           <p class="text-[10px] tracking-ultra text-[#CBBBA8] uppercase font-mono">Shop</p>
           <ul class="text-xs space-y-2.5 text-[#EDE0D1]/80 font-light">
-            <li><a class="hover:text-white transition-colors" href="#catalog" onclick="filterCategory('DRESSES')">Dresses</a></li>
-            <li><a class="hover:text-white transition-colors" href="#catalog" onclick="filterCategory('TOPS')">Tops</a></li>
-            <li><a class="hover:text-white transition-colors" href="#catalog" onclick="filterCategory('PANTS')">Bottoms</a></li>
-            <li><a class="hover:text-white transition-colors" href="#catalog" onclick="filterCategory('COORDS')">Blouse</a></li>
             <li><a class="hover:text-white transition-colors" href="#catalog" onclick="filterCategory('ALL')">New Arrivals</a></li>
+            <li><a class="hover:text-white transition-colors" href="#catalog" onclick="filterCategory('TOPS')">Tops</a></li>
+            <li><a class="hover:text-white transition-colors" href="#catalog" onclick="filterCategory('COORDS')">Blouse</a></li>
+            <li><a class="hover:text-white transition-colors" href="#catalog" onclick="filterCategory('DRESSES')">Dresses</a></li>
+            <li><a class="hover:text-white transition-colors" href="#catalog" onclick="filterCategory('PANTS')">Pants</a></li>
           </ul>
         </div>
         <!-- Information Column -->
@@ -360,10 +388,13 @@
           <p class="text-[10px] tracking-ultra text-[#CBBBA8] uppercase font-mono">Information</p>
           <ul class="text-xs space-y-2.5 text-[#EDE0D1]/80 font-light">
             <li><a class="hover:text-white transition-colors" href="#story">About Us</a></li>
-            <li><a class="hover:text-white transition-colors" href="#story">Atelier &amp; Sourcing</a></li>
             <li><a class="hover:text-white transition-colors" href="javascript:void(0)" onclick="openCart()">Order &amp; Shipping</a></li>
             <li><a class="hover:text-white transition-colors" href="https://wa.me/6282323047834" target="_blank">WhatsApp Concierge</a></li>
-            <li><a class="hover:text-white transition-colors" href="javascript:void(0)">Terms &amp; Privacy</a></li>
+            <li>
+              <button type="button" id="open-terms-btn" class="hover:text-white transition-colors text-left cursor-pointer focus:outline-none">
+                Terms &amp; Conditions
+              </button>
+            </li>
           </ul>
         </div>
         <!-- Social Media Column -->
@@ -372,8 +403,7 @@
           <ul class="text-xs space-y-2.5 text-[#EDE0D1]/80 font-light">
             <li><a class="hover:text-white transition-colors" href="https://www.instagram.com/maise.label?gwpx=OWNwM2lnaTFydHRm">Instagram @maise.label</a></li>
             <li><a class="hover:text-white transition-colors" href="https://www.tiktok.com/@maise.label?_r=1&_t=ZS-9BwirrkEZcs">TikTok @maise.label</a></li>
-            <li><a class="hover:text-white transition-colors" href="#">Pinterest Board</a></li>
-            <li><a class="hover:text-white transition-colors" href="#">Press &amp; Media Inquiries</a></li>
+            <li><a class="hover:text-white transition-colors" href="shopee.co.id/maise.label">Shopee maise.label</a></li>
           </ul>
         </div>
       </div>
@@ -493,6 +523,117 @@
               </div>
             </div>
           </div>
+          <div class="pt-4 text-center space-y-1">
+            <p class="text-[11px] tracking-[0.18em] uppercase text-[#5C4B3E] font-medium">
+              Thank you for choosing MAISÉ.
+            </p>
+            <p class="font-serif italic text-sm text-[#857568]">
+              Made with love, cared for with love.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       TERMS & CONDITIONS MODAL
+       ======================================================== -->
+  <div class="fixed inset-0 z-[150] opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-3 sm:p-6 lg:p-10" id="terms-modal">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-[#45372D]/70 blur-backdrop" id="terms-backdrop"></div>
+    
+    <!-- Modal Window -->
+    <div class="relative bg-[#FAF7F2] max-w-3xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-[#5C4B3E]/20 z-10 p-6 sm:p-10 md:p-12 transition-transform duration-300 scale-95" id="terms-modal-container">
+      <!-- Close Button -->
+      <button type="button" id="close-terms-btn" class="sticky top-0 float-right bg-[#FAF7F2] px-3 py-1.5 text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1 z-50 cursor-pointer focus:outline-none">
+        <span>Close</span>
+        <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      </button>
+
+      <!-- Header Modal -->
+      <div class="border-b border-[#5C4B3E]/15 pb-6 mb-6 clear-both">
+        <p class="text-[9px] sm:text-[10px] tracking-ultra uppercase text-[#857568] mb-2 font-mono">Official Policy</p>
+        <h3 class="font-serif text-3xl sm:text-4xl font-normal uppercase tracking-wide text-[#5C4B3E]">Terms &amp; Conditions</h3>
+      </div>
+
+      <!-- Konten Terms & Conditions -->
+      <div class="space-y-6 text-xs sm:text-sm text-[#45372D]/90 leading-relaxed font-light">
+        <p>
+          Selamat datang di <strong class="font-medium text-[#5C4B3E]">MAISÉ</strong>. Dengan mengakses website dan melakukan pemesanan, pelanggan dianggap telah membaca, memahami, dan menyetujui syarat dan ketentuan berikut.
+        </p>
+
+        <div class="space-y-2">
+          <h4 class="font-serif text-lg sm:text-xl font-medium text-[#5C4B3E]">1. Pemesanan</h4>
+          <p>
+            Website MAISÉ disediakan sebagai sarana bagi pelanggan untuk melihat katalog produk, ketersediaan stok, dan harga yang ditawarkan. Pelanggan dapat memilih produk yang diinginkan dan memasukkannya ke dalam keranjang belanja untuk melihat rincian jumlah produk beserta total harga, di luar ongkos kirim.
+          </p>
+          <p>
+            Selanjutnya, pelanggan dapat memilih opsi <strong class="font-medium text-[#5C4B3E]">Checkout via WhatsApp</strong>. Setelah diarahkan ke WhatsApp, admin MAISÉ akan membantu proses pemesanan dengan meminta informasi alamat lengkap, memberikan estimasi ongkos kirim, serta mengonfirmasi kembali apakah pelanggan ingin melanjutkan pemesanan hingga tahap pembayaran.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-serif text-lg sm:text-xl font-medium text-[#5C4B3E]">2. Pembayaran</h4>
+          <p>
+            Untuk pemesanan melalui website, setelah pelanggan menekan tombol <strong class="font-medium text-[#5C4B3E]">Checkout via WhatsApp</strong>, memberikan alamat lengkap, serta menyetujui rincian pesanan dan total harga yang telah diinformasikan oleh admin, admin MAISÉ akan mengirimkan nomor rekening untuk keperluan pembayaran.
+          </p>
+          <p>
+            Pesanan hanya akan diproses setelah pembayaran berhasil dilakukan dan dikonfirmasi oleh admin MAISÉ.
+          </p>
+          <p>
+            Setiap pesanan memiliki batas waktu pembayaran maksimal <strong class="font-medium text-[#5C4B3E]">10 menit</strong> sejak informasi pembayaran diberikan. Apabila pembayaran tidak dilakukan dalam batas waktu tersebut, pesanan dianggap batal dan pelanggan perlu mengulangi proses pemesanan dari awal.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-serif text-lg sm:text-xl font-medium text-[#5C4B3E]">3. Informasi Produk</h4>
+          <p>
+            MAISÉ berupaya menampilkan informasi dan foto produk seakurat mungkin. Perbedaan warna dapat terjadi akibat pencahayaan saat pemotretan maupun pengaturan layar perangkat.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-serif text-lg sm:text-xl font-medium text-[#5C4B3E]">4. Ketersediaan Produk</h4>
+          <p>
+            Setiap produk memiliki ketersediaan stok yang berbeda. Pesanan bergantung pada stok yang tersedia saat transaksi dilakukan.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-serif text-lg sm:text-xl font-medium text-[#5C4B3E]">5. Pengiriman</h4>
+          <p>
+            Pesanan akan dikirimkan melalui jasa pengiriman yang tersedia. Proses pengiriman paling lambat dilakukan dalam waktu <strong class="font-medium text-[#5C4B3E]">2 (dua) hari</strong> setelah pemesanan, dengan tetap memperhatikan konfirmasi pembayaran dan kesiapan pesanan.
+          </p>
+          <p>
+            Estimasi waktu pengiriman mengikuti ketentuan pihak ekspedisi dan dapat berbeda berdasarkan lokasi tujuan.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-serif text-lg sm:text-xl font-medium text-[#5C4B3E]">6. Penukaran dan Pengembalian</h4>
+          <p>
+            Permintaan penukaran atau pengembalian produk dapat diajukan sesuai kebijakan yang berlaku di MAISÉ. Produk yang diterima dalam kondisi tidak sesuai atau mengalami kerusakan dapat dilaporkan kepada tim kami dengan menyertakan bukti pendukung berupa <strong class="font-medium text-[#5C4B3E]">video unboxing</strong>.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-serif text-lg sm:text-xl font-medium text-[#5C4B3E]">7. Perubahan Ketentuan</h4>
+          <p>
+            MAISÉ berhak memperbarui syarat dan ketentuan sewaktu-waktu sesuai kebutuhan dan ketentuan yang berlaku. Setiap perubahan akan diinformasikan melalui website resmi MAISÉ.
+          </p>
+        </div>
+
+        <!-- Penutup Modal -->
+        <div class="pt-6 border-t border-[#5C4B3E]/15 text-center space-y-2">
+          <p class="text-xs text-[#857568]">
+            Terima kasih telah memilih MAISÉ. Kami menghargai kepercayaan Anda dan berkomitmen untuk memberikan pengalaman berbelanja yang menyenangkan.
+          </p>
+          <p class="font-serif italic text-base sm:text-lg text-[#5C4B3E] pt-1">
+            MAISÉ — The Art Of Modesty
+          </p>
         </div>
       </div>
     </div>
@@ -572,7 +713,7 @@
         colorImages: {
           'Black': ['assets/1.png', 'assets/2.png', 'assets/3.png'],
           'Navy': ['assets/4.png', 'assets/5.png'],
-          'Burgundy': ['assets/6.png', 'assets/7.png', 'assets/8.png'],
+          'Brown': ['assets/6.png', 'assets/7.png', 'assets/8.png'],
           'Gray': ['assets/9.png', 'assets/10.png']
         },
         description: 'A timeless statement with a touch of elegance. Featuring an artistic swan and nature-inspired pattern in contrasting tones, complemented by a flattering V-neckline and delicate button details. Perfect for adding a unique yet effortlessly chic touch to your everyday look.',
@@ -581,7 +722,7 @@
           'Lingkar Dada: 100cm',
           'Panjang Baju: 57cm'
         ],
-        colors: ['Black', 'Navy', 'Burgundy', 'Gray']
+        colors: ['Black', 'Navy', 'Brown', 'Gray']
       },
       {
         id: 'mse-02',
@@ -593,18 +734,17 @@
         image2: 'assets/12.png',
         colorImages: {
           'Dark Gray': ['assets/11.png', 'assets/12.png'],
-          'Yellow Butter': ['assets/13.png', 'assets/14.png'],
+          'Butter Yellow': ['assets/13.png', 'assets/14.png'],
           'Black': ['assets/15.png', 'assets/16.png'],
-          'Pink': ['assets/17.png', 'assets/18.png']
+          'Baby Pink': ['assets/17.png', 'assets/18.png']
         },
-        description: 'Refined dropped-shoulder knit cardigan crafted with subtle shimmer threads and delicate front buttons. Breathable, effortless, and timeless.',
+        description: 'Featuring delicate rhinestone embellishments across the front, a classic round neckline, and a timeless button-down design. A perfect blend of understated charm and everyday sophistication.',
         details: [
-          'Material: Soft Knit Blend',
-          'Fit: One Size Relaxed (Bust up to 110 cm, Length 58 cm)',
-          'Features: Delicate front buttons',
-          'Care: Gentle hand wash cold, lay flat to dry'
+          'Material: Cotton Knit Premium',
+          'Lingkar Dada: 96-126cm',
+          'Panjang Baju: 57cm'
         ],
-        colors: ['Dark Gray', 'Yellow Butter', 'Black', 'Pink']
+        colors: ['Dark Gray', 'Butter Yellow', 'Black', 'Baby Pink']
       },
       {
         id: 'mse-03',
@@ -616,45 +756,43 @@
         image2: 'assets/28.png',
         colorImages: {
           'Brown': ['assets/27.png', 'assets/28.png'],
-          'Dark Navy': ['assets/29.png', 'assets/30.png'],
-          'Dark Gray': ['assets/31.png', 'assets/32.png'],
+          'Navy': ['assets/29.png', 'assets/30.png'],
+          'Ash Gray': ['assets/31.png', 'assets/32.png'],
           'Black': ['assets/33.png', 'assets/34.png']
         },
-        description: 'Feminine floral-accented knit cardigan tailored with a flattering neckline and soft drape for day-to-evening sophistication.',
+        description: 'Featuring delicate floral embroidery on a classic silhouette, complemented by a round neckline and elegant button closure. A perfect blend of simplicity and femininity for an effortlessly graceful look.',
         details: [
-          'Material: Premium Cotton Knit',
-          'Fit: One Size (Bust up to 108 cm, Length 57 cm)',
-          'Features: Embroidered floral detail & button closure',
-          'Care: Cold hand wash, dry flat'
+          'Material: Cotton Knit Premium',
+          'Lingkar Dada: 120-130cm',
+          'Panjang Baju: 62cm'
         ],
-        colors: ['Brown', 'Dark Navy', 'Dark Gray', 'Black']
+        colors: ['Brown', 'Navy', 'Ash Gray', 'Black']
       },
       {
         id: 'mse-04',
-        name: 'Lunelle Cardigan',
+        name: 'Lunelle Crop Cardigan',
         category: 'TOPS',
         price: 175000,
         badge: 'TOPS',
         image1: 'assets/19.png',
         image2: 'assets/20.png',
         colorImages: {
-          'Blue': ['assets/19.png', 'assets/20.png'],
-          'Pink': ['assets/21.png', 'assets/22.png'],
-          'Light Gray': ['assets/23.png', 'assets/24.png'],
-          'Yellow Butter': ['assets/25.png', 'assets/26.png']
+          'Soft Blue': ['assets/19.png', 'assets/20.png'],
+          'Baby Pink': ['assets/21.png', 'assets/22.png'],
+          'Ash Gray': ['assets/23.png', 'assets/24.png'],
+          'Butter Yellow': ['assets/25.png', 'assets/26.png']
         },
-        description: 'Lightweight pastel knit cardigan with clean minimal lines and sculpted buttons. Perfect for effortless everyday layering.',
+        description: 'Designed with a soft, minimalist silhouette, featuring intricate lace detailing along the button closure and neckline. A timeless piece that brings a subtle feminine charm to your everyday look.',
         details: [
-          'Material: Fine-Gauge Cotton Knit',
-          'Fit: One Size (Bust up to 106 cm, Length 56 cm)',
-          'Features: Ribbed cuffs & hem',
-          'Care: Gentle hand wash cold'
+          'Material: Cotton Knit Premium',
+          'Lingkar Dada: 92-123cm',
+          'Panjang Baju: 48cm'
         ],
-        colors: ['Blue', 'Pink', 'Light Gray', 'Yellow Butter']
+        colors: ['Soft Blue', 'Baby Pink', 'Ash Gray', 'Butter Yellow']
       },
       {
         id: 'mse-05',
-        name: 'Belle Cardigan',
+        name: 'Belle Ruffle Cardigan',
         category: 'TOPS',
         price: 195000,
         badge: 'TOPS',
@@ -666,31 +804,13 @@
           'Black': ['assets/39.png', 'assets/40.png'],
           'Dark Gray': ['assets/41.png', 'assets/42.png']
         },
-        description: 'Classic earth-toned knit cardigan spun from breathable combed cotton. An understated layering essential for sunlit days.',
+        description: 'Featuring a beautiful cable-knit texture, delicate gold-tone button details, and a charming ruffle hem. A sophisticated yet graceful piece that adds a timeless touch to your everyday style.',
         details: [
-          'Material: Organic Combed Cotton Knit',
-          'Fit: One Size (Bust up to 108 cm, Length 58 cm)',
-          'Features: Fine-gauge ribbed hem and neckline',
-          'Care: Hand wash cold, lay flat to dry'
+          'Material: Cotton Knit Premium',
+          'Lingkar Dada: 98-130cm',
+          'Panjang Baju: 58cm'
         ],
         colors: ['Sand', 'Brown', 'Black', 'Dark Gray']
-      },
-      {
-        id: 'mse-06',
-        name: 'Tiered Resort Maxi Skirt',
-        category: 'PANTS',
-        price: 340000,
-        badge: 'NEW',
-        image1: 'foto6.jpeg',
-        image2: 'foto1.jpeg',
-        description: 'Voluminous tiered maxi skirt crafted from unbleached organic linen with an elasticated waistband and hidden in-seam pockets.',
-        details: [
-          'Material: 100% Unbleached Organic Linen',
-          'Fit: One Size (Waist 66–98 cm, Length 95 cm)',
-          'Features: Three-tier fluid drape & cotton voile lining',
-          'Care: Cold hand wash, line dry'
-        ],
-        colors: ['Sand Beige', 'Warm Cream']
       }
     ];
 
@@ -732,6 +852,23 @@
         if (currentFilter === 'ALL') return true;
         return p.category === currentFilter;
       });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 sm:py-24 text-center flex flex-col items-center justify-center space-y-3">
+            <span class="text-[9px] sm:text-[10px] tracking-ultra uppercase text-[#857568] font-mono">
+              MAISÉ
+            </span>
+            <h4 class="font-serif italic text-2xl sm:text-3xl md:text-4xl font-normal text-[#5C4B3E]">
+              To Be Announced Soon
+            </h4>
+            <p class="text-xs text-[#857568] font-light tracking-wider max-w-md px-4">
+              Our upcoming pieces for this collection are currently in curation. Stay tuned for the release.
+            </p>
+          </div>
+        `;
+        return;
+      }
 
       filtered.forEach(product => {
         const card = document.createElement('div');
@@ -920,6 +1057,36 @@
       container.classList.remove('scale-100');
       document.body.style.overflow = '';
     }
+
+    // ========================================================
+    // TERMS & CONDITIONS MODAL LOGIC
+    // ========================================================
+    const termsModal = document.getElementById('terms-modal');
+    const termsContainer = document.getElementById('terms-modal-container');
+    const openTermsBtn = document.getElementById('open-terms-btn');
+    const closeTermsBtn = document.getElementById('close-terms-btn');
+    const termsBackdrop = document.getElementById('terms-backdrop');
+
+    function openTermsModal() {
+      if (!termsModal || !termsContainer) return;
+      termsContainer.scrollTop = 0;
+      termsModal.classList.remove('opacity-0', 'pointer-events-none');
+      termsContainer.classList.remove('scale-95');
+      termsContainer.classList.add('scale-100');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTermsModal() {
+      if (!termsModal || !termsContainer) return;
+      termsModal.classList.add('opacity-0', 'pointer-events-none');
+      termsContainer.classList.add('scale-95');
+      termsContainer.classList.remove('scale-100');
+      document.body.style.overflow = '';
+    }
+
+    if (openTermsBtn) openTermsBtn.addEventListener('click', openTermsModal);
+    if (closeTermsBtn) closeTermsBtn.addEventListener('click', closeTermsModal);
+    if (termsBackdrop) termsBackdrop.addEventListener('click', closeTermsModal);
 
     function updateModalQty(delta) {
       modalQuantity = Math.max(1, modalQuantity + delta);
