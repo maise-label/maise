@@ -39,7 +39,6 @@
     }
   </script>
   <style>
-    /* Custom Scrollbar & Micro-transitions */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -59,7 +58,6 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
-    /* Scrolled Glassmorphism State */
     .header-scrolled {
       background-color: rgba(250, 247, 242, 0.90);
       backdrop-filter: blur(16px);
@@ -68,11 +66,9 @@
       border-bottom-color: rgba(92, 75, 62, 0.12);
       box-shadow: 0 4px 30px rgba(69, 55, 45, 0.06);
     }
-    /* Mengubah warna logo champagne menjadi warm umber (#5C4B3E) saat navbar di-scroll */
     .logo-scrolled {
       filter: brightness(0.42) sepia(0.32) saturate(1.15);
     }
-    /* Hide scrollbar for clean horizontal scroll on mobile pills */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -80,40 +76,12 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    .maise-footer-note {
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid #e5dfd7; /* Garis tipis senada dengan garis Description/Details */
-  text-align: center;
-  color: #5a4a3f; /* Warna cokelat tua senada dengan tombol ADD TO BAG */
-}
-
-.maise-footer-note p {
-  margin: 0;
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  line-height: 1.6;
-}
-
-.maise-footer-note strong {
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-
-.maise-footer-note .sub-note {
-  font-style: italic;
-  font-size: 12px;
-  color: #8c7d72; /* Warna cokelat yang sedikit lebih lembut untuk baris kedua */
-  margin-top: 2px;
-}
   </style>
 </head>
 <body class="bg-[#FAF7F2] text-[#45372D] font-sans antialiased selection:bg-[#EDE0D1] selection:text-[#45372D] relative overflow-x-hidden">
 
   <!-- ========================================================
        2-TIER NAVBAR
-       - Mobile: [Hamburger Left] - [MAISÉ Logo Center] - [Bag Right]
-       - Desktop: [MAISÉ Logo Center] - [Bag Right] + Tier 2 Subnav
        ======================================================== -->
   <header class="fixed top-0 left-0 right-0 z-50 nav-transition border-b border-[#EDE0D1]/25 text-[#EDE0D1]" id="main-header">
     <!-- Tier 1 -->
@@ -121,8 +89,8 @@
       
       <!-- Left: Mobile-Only Hamburger Trigger -->
       <div class="flex items-center flex-1 z-10">
-        <button aria-label="Open Navigation Menu" class="md:hidden group flex items-center p-1.5 -ml-1.5 text-xs tracking-ultra uppercase hover:opacity-80 transition-opacity focus:outline-none" id="menu-btn">
-          <div class="w-5 h-3.5 flex flex-col justify-between items-start">
+        <button type="button" onclick="openMenu()" aria-label="Open Navigation Menu" class="md:hidden group flex items-center p-1.5 -ml-1.5 text-xs tracking-ultra uppercase hover:opacity-80 transition-opacity focus:outline-none cursor-pointer" id="menu-btn">
+          <div class="w-5 h-3.5 flex flex-col justify-between items-start pointer-events-none">
             <span class="w-5 h-[1.5px] bg-current transition-all duration-300 group-hover:w-3.5"></span>
             <span class="w-3.5 h-[1.5px] bg-current transition-all duration-300 group-hover:w-5"></span>
             <span class="w-4 h-[1.5px] bg-current transition-all duration-300 group-hover:w-2.5"></span>
@@ -145,7 +113,7 @@
       <!-- Right: Search & Shopping Bag -->
       <div class="flex items-center justify-end space-x-3 sm:space-x-5 md:space-x-6 flex-1 z-10">
         <!-- Search Trigger Button -->
-        <button aria-label="Search Products" class="group p-1 flex items-center focus:outline-none hover:opacity-75 transition-opacity" id="search-btn" type="button">
+        <button aria-label="Search Products" class="group p-1 flex items-center focus:outline-none hover:opacity-75 transition-opacity" id="search-btn" onclick="openSearchBar()" type="button">
           <svg class="w-5 h-5 stroke-current stroke-[1.5] fill-none transition-transform duration-300 group-hover:scale-105" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
@@ -153,7 +121,7 @@
         </button>
 
         <!-- Shopping Bag -->
-        <button aria-label="Shopping Bag" class="relative group p-1 -mr-1 flex items-center space-x-1.5 sm:space-x-2 focus:outline-none" id="cart-btn" type="button">
+        <button aria-label="Shopping Bag" class="relative group p-1 -mr-1 flex items-center space-x-1.5 sm:space-x-2 focus:outline-none" id="cart-btn" onclick="openCart()" type="button">
           <svg class="w-5 h-5 stroke-current stroke-[1.5] fill-none transition-transform duration-300 group-hover:scale-105" viewBox="0 0 24 24">
             <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
             <line x1="3" x2="21" y1="6" y2="6"></line>
@@ -166,14 +134,15 @@
 
     <!-- Tier 2: Desktop Horizontal Navigation -->
     <div class="hidden md:block border-t border-[#EDE0D1]/20 nav-transition relative z-10" id="subnav-container">
-      <nav class="max-w-[1400px] mx-auto px-6 py-2.5 nav-transition flex items-center justify-center space-x-8 lg:space-x-10 text-[10px] uppercase tracking-[0.22em] font-medium" id="subnav-links">
+      <nav class="max-w-[1400px] mx-auto px-6 py-2.5 nav-transition flex items-center justify-center space-x-6 lg:space-x-8 text-[10px] uppercase tracking-[0.22em] font-medium" id="subnav-links">
         <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#hero">Home</a>
         <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('ALL')">New Arrivals</a>
+        <button type="button" class="nav-link py-1 uppercase tracking-[0.22em] hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all focus:outline-none cursor-pointer" onclick="openAboutModal(false)">About Us</button>
         <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('TOPS')">Tops</a>
         <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('COORDS')">Blouse</a>
         <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('DRESSES')">Dresses</a>
         <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#catalog" onclick="filterCategory('PANTS')">Pants</a>
-        <a class="nav-link py-1 hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all" href="#story">About Us</a>
+        <button type="button" class="nav-link py-1 uppercase tracking-[0.22em] hover:opacity-75 transition-opacity relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-current hover:after:w-full after:transition-all focus:outline-none cursor-pointer" onclick="openTermsModal(false)">Terms &amp; Conditions</button>
       </nav>
     </div>
   </header>
@@ -198,7 +167,7 @@
         <button class="hidden text-[10px] uppercase tracking-widest text-[#857568] hover:text-[#5C4B3E] px-2 py-1" id="clear-search-btn" type="button">
           Clear
         </button>
-        <button aria-label="Close Search" class="text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1 pl-2 border-l border-[#5C4B3E]/20" id="close-search-btn" type="button">
+        <button aria-label="Close Search" class="text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1 pl-2 border-l border-[#5C4B3E]/20" id="close-search-btn" onclick="closeSearchBar()" type="button">
           <span class="hidden sm:inline">Close</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
@@ -219,9 +188,9 @@
       <div class="flex items-center overflow-visible">
         <img alt="MAISÉ" class="h-28 w-auto max-w-none object-contain -ml-6" src="maise.png">
       </div>
-      <button class="text-xs tracking-widest uppercase flex items-center space-x-1.5 text-[#EDE0D1]/85 hover:text-[#EDE0D1] transition-colors py-1 px-2 border border-[#EDE0D1]/25 relative z-10" id="close-menu-btn">
+      <button type="button" onclick="closeMenu()" class="text-xs tracking-widest uppercase flex items-center space-x-1.5 text-[#EDE0D1]/85 hover:text-[#EDE0D1] transition-colors py-1 px-2 relative z-10 cursor-pointer focus:outline-none" id="close-menu-btn">
         <span>Close</span>
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+        <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
       </button>
     </div>
 
@@ -229,13 +198,54 @@
       <div class="space-y-3">
         <p class="text-[9px] tracking-ultra text-[#CBBBA8] uppercase font-mono">MAISÉ Collections</p>
         <ul class="space-y-2.5 font-serif text-2xl sm:text-3xl font-light">
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#hero"><span class="text-[10px] font-mono text-[#CBBBA8]">01</span><span>Home</span></a></li>
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('ALL')"><span class="text-[10px] font-mono text-[#CBBBA8]">02</span><span>New Arrivals</span></a></li>
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('TOPS')"><span class="text-[10px] font-mono text-[#CBBBA8]">03</span><span>Tops</span></a></li>
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('COORDS')"><span class="text-[10px] font-mono text-[#CBBBA8]">04</span><span>Blouse</span></a></li>
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('DRESSES')"><span class="text-[10px] font-mono text-[#CBBBA8]">05</span><span>Dresses</span></a></li>
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="filterCategory('PANTS')"><span class="text-[10px] font-mono text-[#CBBBA8]">06</span><span>Pants</span></a></li>
-          <li><a class="menu-item flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#story"><span class="text-[10px] font-mono text-[#CBBBA8]">07</span><span>About Us</span></a></li>
+          <li>
+            <a class="flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#hero" onclick="closeMenu()">
+              <span class="text-[10px] font-mono text-[#CBBBA8]">01</span>
+              <span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="closeMenu(); filterCategory('ALL')">
+              <span class="text-[10px] font-mono text-[#CBBBA8]">02</span>
+              <span>New Arrivals</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="flex items-baseline space-x-3 py-1 hover:text-white transition-colors text-left focus:outline-none cursor-pointer" onclick="openAboutModal(true)">
+              <span class="text-[10px] font-mono text-[#CBBBA8]">03</span>
+              <span>About Us</span>
+            </button>
+          </li>
+          <li>
+            <a class="flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="closeMenu(); filterCategory('TOPS')">
+              <span class="text-[10px] font-mono text-[#CBBBA8]">04</span>
+              <span>Tops</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="closeMenu(); filterCategory('COORDS')">
+              <span class="text-[10px] font-mono text-[#CBBBA8]">05</span>
+              <span>Blouse</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="closeMenu(); filterCategory('DRESSES')">
+              <span class="text-[10px] font-mono text-[#CBBBA8]">06</span>
+              <span>Dresses</span>
+            </a>
+          </li>
+          <li>
+            <a class="flex items-baseline space-x-3 py-1 hover:text-white transition-colors" href="#catalog" onclick="closeMenu(); filterCategory('PANTS')">
+              <span class="text-[10px] font-mono text-[#CBBBA8]">07</span>
+              <span>Pants</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="flex items-baseline space-x-3 py-1 hover:text-white transition-colors text-left focus:outline-none cursor-pointer" onclick="openTermsModal(true)">
+              <span class="text-[10px] font-mono text-[#CBBBA8]">08</span>
+              <span>Terms &amp; Conditions</span>
+            </button>
+          </li>
         </ul>
       </div>
 
@@ -243,7 +253,7 @@
         <div>
           <p class="text-[9px] tracking-ultra text-[#CBBBA8] uppercase mb-1 font-mono">Contact Us on WhatsApp</p>
           <a class="text-base font-serif italic text-[#EDE0D1] hover:underline" href="https://wa.me/6282323047834?text=Halo%20MAISE,%20saya%20ingin%20berkonsultasi%20mengenai%20koleksi%20anda" target="_blank">
-            +62 823-2304-7834 →
+            MAISÉ →
           </a>
         </div>
         <div>
@@ -251,8 +261,10 @@
           <p class="text-xs text-[#EDE0D1]/80 leading-relaxed font-light">Mataram, Lombok, NTB, Indonesia</p>
         </div>
         <div class="flex space-x-5 text-[10px] uppercase tracking-widest text-[#CBBBA8]">
-          <a class="hover:text-white" href="https://www.instagram.com/maise.label?gwpx=OWNwM2lnaTFydHRm">Instagram</a>
-          <a class="hover:text-white" href="https://www.tiktok.com/@maise.label?_r=1&_t=ZS-9BwirrkEZcs">TikTok</a>
+          <a class="hover:text-white" href="https://www.instagram.com/maise.label?gwpx=OWNwM2lnaTFydHRm" target="_blank">Instagram</a>
+          <a class="hover:text-white" href="https://www.tiktok.com/@maise.label?_r=1&_t=ZS-9BwirrkEZcs" target="_blank">TikTok</a>
+          <a class="hover:text-white" href="https://shopee.co.id/maise.label" target="_blank">Shopee</a>
+
         </div>
       </div>
     </div>
@@ -266,12 +278,9 @@
        3. HERO SECTION (Full-screen Editorial)
        ======================================================== -->
   <section class="relative w-full h-[100svh] min-h-[620px] md:min-h-[700px] flex items-center justify-center overflow-hidden" id="hero">
-    <!-- Hero Image Background -->
-<!-- SESUDAH (ganti object-center menjadi object-top) -->
-<img alt="MAISÉ Luxury Women's Resort Collection" class="absolute inset-0 w-full h-full object-cover object-top md:object-center scale-105 animate-[pulse_10s_ease-in-out_infinite]" src="coverutama.jpeg" style="animation-duration: 20s;">    
-<div class="absolute inset-0 bg-gradient-to-t from-[#45372D]/85 via-[#5C4B3E]/45 to-[#45372D]/65"></div>
+    <img alt="MAISÉ Luxury Women's Resort Collection" class="absolute inset-0 w-full h-full object-cover object-top md:object-center scale-105 animate-[pulse_10s_ease-in-out_infinite]" src="coverutama.jpeg" style="animation-duration: 20s;">    
+    <div class="absolute inset-0 bg-gradient-to-t from-[#45372D]/85 via-[#5C4B3E]/45 to-[#45372D]/65"></div>
     <div class="absolute inset-0 bg-[#5C4B3E]/15"></div>
-    <!-- Editorial Hero Typography -->
     <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 text-center text-[#EDE0D1] flex flex-col items-center mt-10 md:mt-16">
       <div class="inline-flex items-center space-x-2.5 sm:space-x-3 mb-4 sm:mb-6">
         <span class="w-5 sm:w-8 h-[1px] bg-[#EDE0D1]/70"></span>
@@ -292,7 +301,6 @@
         </a>
       </div>
     </div>
-    <!-- Subtle Scroll Down Indicator -->
     <div class="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center text-[#EDE0D1]/70 hover:text-[#EDE0D1] transition-colors cursor-pointer" onclick="document.getElementById('categories').scrollIntoView({behavior: 'smooth'})">
       <span class="text-[9px] uppercase tracking-[0.3em] font-sans mb-2">Scroll</span>
       <div class="w-[1px] h-8 bg-[#EDE0D1]/35 relative overflow-hidden">
@@ -374,14 +382,12 @@
        ======================================================== -->
   <section class="bg-[#EFE8DF] py-16 sm:py-24 md:py-32 border-y border-[#5C4B3E]/15" id="catalog">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12">
-      <!-- Section Header with Category Tabs -->
       <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
         <p class="text-[9px] sm:text-[10px] tracking-ultra uppercase text-[#857568] mb-2 font-mono">Current Drop</p>
         <h3 class="font-serif text-3xl sm:text-4xl md:text-6xl font-normal uppercase tracking-wide mb-3 text-[#5C4B3E]">WHIMSY COLLECTION</h3>
         <p class="text-xs text-[#857568] tracking-wider uppercase font-light px-2">
           The Art Of Modesty
         </p>
-        <!-- Dynamic Category Filter Pills -->
         <div class="flex items-center sm:justify-center gap-2 sm:gap-3 mt-6 sm:mt-8 text-[10px] sm:text-[11px] uppercase tracking-widest overflow-x-auto no-scrollbar pb-2 px-1">
           <button class="category-pill active-pill shrink-0 px-4 sm:px-5 py-2 border border-[#5C4B3E] bg-[#5C4B3E] text-[#EDE0D1] transition-all duration-300" onclick="filterCategory('ALL')">All Editions</button>
           <button class="category-pill shrink-0 px-4 sm:px-5 py-2 border border-[#5C4B3E]/30 hover:border-[#5C4B3E] text-[#5C4B3E] transition-all duration-300" onclick="filterCategory('TOPS')">Tops</button>
@@ -390,7 +396,6 @@
           <button class="category-pill shrink-0 px-4 sm:px-5 py-2 border border-[#5C4B3E]/30 hover:border-[#5C4B3E] text-[#5C4B3E] transition-all duration-300" onclick="filterCategory('PANTS')">Pants</button>
         </div>
       </div>
-      <!-- Products Grid: 2 cols on mobile, 3 on tablet, 4 on desktop -->
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 sm:gap-x-6 md:gap-x-8 gap-y-8 sm:gap-y-12" id="product-grid"></div>
     </div>
   </section>
@@ -431,14 +436,14 @@
           <p class="text-[10px] tracking-ultra text-[#CBBBA8] uppercase font-mono">Information</p>
           <ul class="text-xs space-y-2.5 text-[#EDE0D1]/80 font-light">
             <li>
-              <button type="button" id="open-about-btn" class="hover:text-white transition-colors text-left cursor-pointer focus:outline-none">
+              <button type="button" onclick="openAboutModal(false)" class="hover:text-white transition-colors text-left cursor-pointer focus:outline-none">
                 About Us
-              </button> 
+              </button>
             </li>
             <li><a class="hover:text-white transition-colors" href="javascript:void(0)" onclick="openCart()">Order &amp; Shipping</a></li>
             <li><a class="hover:text-white transition-colors" href="https://wa.me/6282323047834" target="_blank">WhatsApp Concierge</a></li>
             <li>
-              <button type="button" id="open-terms-btn" class="hover:text-white transition-colors text-left cursor-pointer focus:outline-none">
+              <button type="button" onclick="openTermsModal(false)" class="hover:text-white transition-colors text-left cursor-pointer focus:outline-none">
                 Terms &amp; Conditions
               </button>
             </li>
@@ -465,9 +470,7 @@
        6. PRODUCT DETAIL MODAL / DRAWER
        ======================================================== -->
   <div class="fixed inset-0 z-[100] opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-3 sm:p-6 lg:p-10" id="product-modal">
-    <!-- Backdrop -->
     <div class="absolute inset-0 bg-[#45372D]/70 blur-backdrop" onclick="closeProductModal()"></div>
-    <!-- Modal Content Window -->
     <div class="relative bg-[#FAF7F2] max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#5C4B3E]/20 z-10 p-5 sm:p-6 md:p-10 pt-12 md:pt-12 transition-transform duration-300 scale-95" id="modal-container">
       <button type="button" class="absolute top-4 right-4 sm:top-5 sm:right-6 bg-[#FAF7F2] px-3 py-1.5 text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1 z-50 cursor-pointer focus:outline-none" onclick="closeProductModal()">
         <span>Close</span>
@@ -475,7 +478,6 @@
       </button>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-start mt-2">
-        <!-- KOLOM KIRI: Galeri Foto & Thumbnail Dinamis per Warna -->
         <div class="space-y-3">
           <div class="aspect-[3/4] bg-[#EFE8DF] overflow-hidden">
             <img alt="Product Detail" class="w-full h-full object-cover" id="modal-image" src="">
@@ -483,7 +485,6 @@
           <div class="flex space-x-2" id="modal-thumbs-container"></div>
         </div>
 
-        <!-- KOLOM KANAN: Detail Produk, Color, Size, Quantity, Add to Bag -->
         <div class="space-y-5 sm:space-y-6">
           <div>
             <div class="flex items-center justify-between mb-2">
@@ -587,26 +588,20 @@
        TERMS & CONDITIONS MODAL
        ======================================================== -->
   <div class="fixed inset-0 z-[150] opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-3 sm:p-6 lg:p-10" id="terms-modal">
-    <!-- Backdrop -->
-    <div class="absolute inset-0 bg-[#45372D]/70 blur-backdrop" id="terms-backdrop"></div>
-    
-    <!-- Modal Window -->
+    <div class="absolute inset-0 bg-[#45372D]/70 blur-backdrop" onclick="closeTermsModal()"></div>
     <div class="relative bg-[#FAF7F2] max-w-3xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-[#5C4B3E]/20 z-10 p-6 sm:p-10 md:p-12 transition-transform duration-300 scale-95" id="terms-modal-container">
-      <!-- Close Button -->
-      <button type="button" id="close-terms-btn" class="sticky top-0 float-right bg-[#FAF7F2] px-3 py-1.5 text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1 z-50 cursor-pointer focus:outline-none">
+      <button type="button" onclick="closeTermsModal()" class="sticky top-0 float-right bg-[#FAF7F2] px-3 py-1.5 text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1 z-50 cursor-pointer focus:outline-none">
         <span>Close</span>
         <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
         </svg>
       </button>
 
-      <!-- Header Modal -->
       <div class="border-b border-[#5C4B3E]/15 pb-6 mb-6 clear-both">
         <p class="text-[9px] sm:text-[10px] tracking-ultra uppercase text-[#857568] mb-2 font-mono">Official Policy</p>
         <h3 class="font-serif text-3xl sm:text-4xl font-normal uppercase tracking-wide text-[#5C4B3E]">Terms &amp; Conditions</h3>
       </div>
 
-      <!-- Konten Terms & Conditions -->
       <div class="space-y-6 text-xs sm:text-sm text-[#45372D]/90 leading-relaxed font-light">
         <p>
           Selamat datang di <strong class="font-medium text-[#5C4B3E]">MAISÉ</strong>. Dengan mengakses website dan melakukan pemesanan, pelanggan dianggap telah membaca, memahami, dan menyetujui syarat dan ketentuan berikut.
@@ -673,7 +668,6 @@
           </p>
         </div>
 
-        <!-- Penutup Modal -->
         <div class="pt-6 border-t border-[#5C4B3E]/15 text-center space-y-2">
           <p class="text-xs text-[#857568]">
             Terima kasih telah memilih MAISÉ. Kami menghargai kepercayaan Anda dan berkomitmen untuk memberikan pengalaman berbelanja yang menyenangkan.
@@ -690,36 +684,27 @@
        ABOUT US MODAL
        ======================================================== -->
   <div class="fixed inset-0 z-[150] opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center p-3 sm:p-6 lg:p-10" id="about-modal">
-    <!-- Backdrop -->
-    <div class="absolute inset-0 bg-[#45372D]/70 blur-backdrop" id="about-backdrop"></div>
-    
-    <!-- Modal Window -->
+    <div class="absolute inset-0 bg-[#45372D]/70 blur-backdrop" onclick="closeAboutModal()"></div>
     <div class="relative bg-[#FAF7F2] max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-[#5C4B3E]/20 z-10 p-6 sm:p-10 md:p-12 transition-transform duration-300 scale-95" id="about-modal-container">
-      <!-- Close Button -->
-      <button type="button" id="close-about-btn" class="sticky top-0 float-right bg-[#FAF7F2] px-3 py-1.5 text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1 z-50 cursor-pointer focus:outline-none">
+      <button type="button" onclick="closeAboutModal()" class="sticky top-0 float-right bg-[#FAF7F2] px-3 py-1.5 text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1 z-50 cursor-pointer focus:outline-none">
         <span>Close</span>
         <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
         </svg>
       </button>
 
-      <!-- Header Modal -->
       <div class="border-b border-[#5C4B3E]/15 pb-6 mb-6 clear-both text-center">
         <p class="text-[9px] sm:text-[10px] tracking-ultra uppercase text-[#857568] mb-2 font-mono">Our Story</p>
         <h3 class="font-serif text-3xl sm:text-4xl font-normal uppercase tracking-wide text-[#5C4B3E]">ABOUT MAISÉ</h3>
       </div>
 
-      <!-- Konten About MAISÉ -->
       <div class="space-y-5 text-xs sm:text-sm text-[#45372D]/90 leading-relaxed font-light text-center max-w-lg mx-auto">
         <p>
           <strong class="font-medium text-[#5C4B3E]">MAISÉ</strong> is a modern womenswear brand inspired by timeless elegance and feminine grace. We believe in the beauty of simplicity, thoughtful details, and effortless style.
         </p>
-
         <p>
           Through thoughtfully curated collections, we aim to make every woman feel confident, comfortable, and beautiful in her own way.
         </p>
-
-        <!-- Penutup Modal -->
         <div class="pt-6 border-t border-[#5C4B3E]/15 mt-6">
           <p class="font-serif italic text-base sm:text-lg text-[#5C4B3E]">
             MAISÉ — The Art Of Modesty.
@@ -733,24 +718,19 @@
        7 & 8. SHOPPING CART DRAWER & WHATSAPP CHECKOUT
        ======================================================== -->
   <div class="fixed inset-0 z-[110] opacity-0 pointer-events-none transition-all duration-400 flex justify-end" id="cart-drawer">
-    <!-- Overlay Backdrop -->
     <div class="absolute inset-0 bg-[#45372D]/60 blur-backdrop" onclick="closeCart()"></div>
-    <!-- Drawer Panel -->
     <div class="relative w-full max-w-md bg-[#FAF7F2] h-full shadow-2xl z-10 flex flex-col justify-between translate-x-full transition-transform duration-400 ease-out border-l border-[#5C4B3E]/15" id="cart-panel">
-      <!-- Drawer Header -->
       <div class="p-5 sm:p-6 border-b border-[#5C4B3E]/15 flex items-center justify-between">
         <div>
           <h4 class="font-serif text-xl sm:text-2xl uppercase tracking-widest text-[#5C4B3E]">Shopping Bag</h4>
           <span class="text-[10px] text-[#857568] uppercase tracking-wider font-mono" id="cart-total-badge">0 Items Selected</span>
         </div>
-        <button class="text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1" onclick="closeCart()">
+        <button type="button" class="text-xs uppercase tracking-widest text-[#5C4B3E] hover:opacity-60 flex items-center space-x-1" onclick="closeCart()">
           <span>Close</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
         </button>
       </div>
-      <!-- Cart Item List -->
       <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6" id="cart-items-container"></div>
-      <!-- Drawer Footer with Subtotal and WhatsApp Checkout -->
       <div class="p-5 sm:p-6 border-t border-[#5C4B3E]/15 bg-[#EFE8DF] space-y-4">
         <div class="space-y-2 text-xs">
           <div class="flex justify-between text-[#857568] uppercase tracking-wider">
@@ -763,15 +743,13 @@
           </div>
         </div>
         <div class="space-y-2">
-          <!-- WhatsApp Checkout Button -->
-          <button class="w-full bg-[#1F6E43] hover:bg-[#165533] text-white py-4 text-xs uppercase tracking-[0.2em] font-medium flex items-center justify-center space-x-2 shadow-lg transition-all opacity-50 pointer-events-none" id="whatsapp-checkout-btn" onclick="executeWhatsAppCheckout()">
+          <button type="button" class="w-full bg-[#1F6E43] hover:bg-[#165533] text-white py-4 text-xs uppercase tracking-[0.2em] font-medium flex items-center justify-center space-x-2 shadow-lg transition-all opacity-50 pointer-events-none" id="whatsapp-checkout-btn" onclick="executeWhatsAppCheckout()">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path>
             </svg>
             <span>Checkout via WhatsApp</span>
           </button>
-          <!-- Continue Shopping Button -->
-          <button class="w-full border border-[#5C4B3E]/30 text-[#5C4B3E] py-3 text-xs uppercase tracking-widest font-medium hover:bg-[#FAF7F2] transition-colors" onclick="closeCart()">
+          <button type="button" class="w-full border border-[#5C4B3E]/30 text-[#5C4B3E] py-3 text-xs uppercase tracking-widest font-medium hover:bg-[#FAF7F2] transition-colors" onclick="closeCart()">
             Continue Shopping
           </button>
         </div>
@@ -780,7 +758,7 @@
   </div>
 
   <!-- ========================================================
-       TOAST NOTIFICATION (Quick Feedback)
+       TOAST NOTIFICATION
        ======================================================== -->
   <div class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 bg-[#5C4B3E] text-[#EDE0D1] px-5 py-3.5 shadow-2xl z-[120] text-xs uppercase tracking-widest font-medium flex items-center space-x-3 transform translate-y-24 opacity-0 transition-all duration-300 border border-[#EDE0D1]/20" id="toast">
     <svg class="w-4 h-4 shrink-0 text-[#EDE0D1] stroke-current fill-none" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
@@ -788,7 +766,7 @@
   </div>
 
   <!-- ========================================================
-       JAVASCRIPT: PRODUCT DATA, CATALOG, DETAIL MODAL, CART & WA LOGIC
+       JAVASCRIPT
        ======================================================== -->
   <script>
     const PRODUCTS = [
@@ -940,6 +918,7 @@
     let activeModalProduct = null;
     let selectedColor = null;
     let modalQuantity = 1;
+    let returnToMobileMenu = false;
 
     function initCart() {
       try {
@@ -971,6 +950,7 @@
 
     function renderCatalog() {
       const grid = document.getElementById('product-grid');
+      if (!grid) return;
       grid.innerHTML = '';
 
       const filtered = PRODUCTS.filter(p => {
@@ -1148,7 +1128,6 @@
       document.getElementById('selected-color-label').innerText = isAllSoldOut ? 'Out of Stock' : 'Select Color';
       document.getElementById('validation-warning').classList.add('hidden');
 
-      // Atur status tombol Add to Bag jika seluruh stok produk habis
       if (isAllSoldOut) {
         addBtn.innerText = 'Sold Out';
         addBtn.disabled = true;
@@ -1180,7 +1159,6 @@
         btn.type = 'button';
 
         if (isOutOfStock) {
-          // Warna yang habis dicoret dan tidak bisa dipesan
           btn.className = 'px-3 py-1.5 border border-[#5C4B3E]/15 text-xs font-mono uppercase text-[#857568]/60 line-through cursor-not-allowed bg-[#EFE8DF]/50';
           btn.innerText = `${col} (Habis)`;
           btn.onclick = () => {
@@ -1227,54 +1205,118 @@
     }
 
     // ========================================================
-    // TERMS & CONDITIONS MODAL LOGIC
+    // MOBILE MENU OPEN / CLOSE
     // ========================================================
-    // ========================================================
-    // ABOUT US MODAL LOGIC
-    // ========================================================
-    const aboutModal = document.getElementById('about-modal');
-    const aboutContainer = document.getElementById('about-modal-container');
-    const openAboutBtn = document.getElementById('open-about-btn');
-    const closeAboutBtn = document.getElementById('close-about-btn');
-    const aboutBackdrop = document.getElementById('about-backdrop');
+    function openMenu() {
+      const menu = document.getElementById('full-menu');
+      if (!menu) return;
+      menu.classList.remove('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = 'hidden';
+    }
 
-    function openAboutModal() {
-      if (!aboutModal || !aboutContainer) return;
-      aboutContainer.scrollTop = 0;
-      aboutModal.classList.remove('opacity-0', 'pointer-events-none');
-      aboutContainer.classList.remove('scale-95');
-      aboutContainer.classList.add('scale-100');
+    function closeMenu() {
+      const menu = document.getElementById('full-menu');
+      if (!menu) return;
+      menu.classList.add('opacity-0', 'pointer-events-none');
+      document.body.style.overflow = '';
+    }
+
+    // ========================================================
+    // ABOUT US MODAL LOGIC (Single Clean Version)
+    // ========================================================
+    function openAboutModal(fromMobileMenu = false) {
+      const modal = document.getElementById('about-modal');
+      const container = document.getElementById('about-modal-container');
+      const mobileMenu = document.getElementById('full-menu');
+      if (!modal || !container) return;
+
+      returnToMobileMenu = Boolean(fromMobileMenu);
+      if (returnToMobileMenu && mobileMenu) {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+      }
+
+      container.scrollTop = 0;
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      container.classList.remove('scale-95');
+      container.classList.add('scale-100');
       document.body.style.overflow = 'hidden';
     }
 
     function closeAboutModal() {
-      if (!aboutModal || !aboutContainer) return;
-      aboutModal.classList.add('opacity-0', 'pointer-events-none');
-      aboutContainer.classList.add('scale-95');
-      aboutContainer.classList.remove('scale-100');
-      document.body.style.overflow = '';
+      const modal = document.getElementById('about-modal');
+      const container = document.getElementById('about-modal-container');
+      const mobileMenu = document.getElementById('full-menu');
+      if (!modal || !container) return;
+
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      container.classList.add('scale-95');
+      container.classList.remove('scale-100');
+
+      if (returnToMobileMenu && mobileMenu) {
+        returnToMobileMenu = false;
+        mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
     }
 
-    if (openAboutBtn) openAboutBtn.addEventListener('click', openAboutModal);
-    if (closeAboutBtn) closeAboutBtn.addEventListener('click', closeAboutModal);
-    if (aboutBackdrop) aboutBackdrop.addEventListener('click', closeAboutModal);
+    // ========================================================
+    // TERMS & CONDITIONS MODAL LOGIC (Single Clean Version)
+    // ========================================================
+    function openTermsModal(fromMobileMenu = false) {
+      const modal = document.getElementById('terms-modal');
+      const container = document.getElementById('terms-modal-container');
+      const mobileMenu = document.getElementById('full-menu');
+      if (!modal || !container) return;
+
+      returnToMobileMenu = Boolean(fromMobileMenu);
+      if (returnToMobileMenu && mobileMenu) {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+      }
+
+      container.scrollTop = 0;
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      container.classList.remove('scale-95');
+      container.classList.add('scale-100');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTermsModal() {
+      const modal = document.getElementById('terms-modal');
+      const container = document.getElementById('terms-modal-container');
+      const mobileMenu = document.getElementById('full-menu');
+      if (!modal || !container) return;
+
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      container.classList.add('scale-95');
+      container.classList.remove('scale-100');
+
+      if (returnToMobileMenu && mobileMenu) {
+        returnToMobileMenu = false;
+        mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
 
     // ========================================================
-    // SEARCH BAR LOGIC (Live Preview + Filter Catalog)
+    // SEARCH BAR LOGIC
     // ========================================================
-    const searchBtn = document.getElementById('search-btn');
-    const closeSearchBtn = document.getElementById('close-search-btn');
     const clearSearchBtn = document.getElementById('clear-search-btn');
     const searchOverlay = document.getElementById('search-bar-overlay');
     const searchInput = document.getElementById('search-input');
     const searchPreview = document.getElementById('search-results-preview');
 
     function openSearchBar() {
+      if (!searchOverlay) return;
       searchOverlay.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
-      setTimeout(() => searchInput.focus(), 150);
+      if (searchInput) setTimeout(() => searchInput.focus(), 150);
     }
 
     function closeSearchBar() {
+      if (!searchOverlay) return;
       searchOverlay.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
     }
 
@@ -1318,8 +1360,6 @@
       `).join('');
     }
 
-    if (searchBtn) searchBtn.addEventListener('click', openSearchBar);
-    if (closeSearchBtn) closeSearchBtn.addEventListener('click', closeSearchBar);
     if (clearSearchBtn) {
       clearSearchBtn.addEventListener('click', () => {
         searchInput.value = '';
@@ -1333,34 +1373,10 @@
         if (e.key === 'Escape') closeSearchBar();
       });
     }
-    
-    const termsModal = document.getElementById('terms-modal');
-    const termsContainer = document.getElementById('terms-modal-container');
-    const openTermsBtn = document.getElementById('open-terms-btn');
-    const closeTermsBtn = document.getElementById('close-terms-btn');
-    const termsBackdrop = document.getElementById('terms-backdrop');
 
-    function openTermsModal() {
-      if (!termsModal || !termsContainer) return;
-      termsContainer.scrollTop = 0;
-      termsModal.classList.remove('opacity-0', 'pointer-events-none');
-      termsContainer.classList.remove('scale-95');
-      termsContainer.classList.add('scale-100');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeTermsModal() {
-      if (!termsModal || !termsContainer) return;
-      termsModal.classList.add('opacity-0', 'pointer-events-none');
-      termsContainer.classList.add('scale-95');
-      termsContainer.classList.remove('scale-100');
-      document.body.style.overflow = '';
-    }
-
-    if (openTermsBtn) openTermsBtn.addEventListener('click', openTermsModal);
-    if (closeTermsBtn) closeTermsBtn.addEventListener('click', closeTermsModal);
-    if (termsBackdrop) termsBackdrop.addEventListener('click', closeTermsModal);
-
+    // ========================================================
+    // CART & QUANTITY LOGIC
+    // ========================================================
     function updateModalQty(delta) {
       if (!activeModalProduct) return;
       const maxStock = (selectedColor && activeModalProduct.stock)
@@ -1445,6 +1461,14 @@
 
     function updateCartItemQty(index, delta) {
       if (cart[index]) {
+        if (delta > 0) {
+          const prod = PRODUCTS.find(p => p.id === cart[index].id);
+          const maxStock = (prod && prod.stock) ? (prod.stock[cart[index].color] ?? 99) : 99;
+          if (cart[index].qty + delta > maxStock) {
+            showToast(`Stok maksimal ${cart[index].name} (${cart[index].color}) adalah ${maxStock} pcs.`);
+            return;
+          }
+        }
         cart[index].qty += delta;
         if (cart[index].qty <= 0) {
           cart.splice(index, 1);
@@ -1560,30 +1584,8 @@
       }, 3500);
     }
 
-    const menuBtn = document.getElementById('menu-btn');
-    const closeMenuBtn = document.getElementById('close-menu-btn');
-    const fullMenu = document.getElementById('full-menu');
-
-    function openMenu() {
-      fullMenu.classList.remove('opacity-0', 'pointer-events-none');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeMenu() {
-      fullMenu.classList.add('opacity-0', 'pointer-events-none');
-      document.body.style.overflow = '';
-    }
-
-    menuBtn.addEventListener('click', openMenu);
-    closeMenuBtn.addEventListener('click', closeMenu);
-    document.querySelectorAll('.menu-item').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.getElementById('cart-btn').addEventListener('click', openCart);
-
     // ========================================================
-    // ENHANCED SCROLL BEHAVIOR (Frosted Glass + Logo Contrast)
+    // ENHANCED SCROLL BEHAVIOR
     // ========================================================
     const header = document.getElementById('main-header');
     const tier1 = document.getElementById('header-tier-1');
